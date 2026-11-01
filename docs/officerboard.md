@@ -330,21 +330,38 @@ Reviewers can cancel directly even while a cancellation request is pending, or
 use **End task** with a reason to move a task to completed history without inventing
 submission evidence or adding a PEET score. Ending resolves pending cancellation
 requests and retains the reason and reviewer identity in the audited record.
-Reviewers cannot directly cancel or end their own tasks. Existing evaluation
-permissions, including advisor review for Presidents, remain in force.
+Direct cancellation of a reviewer’s own task still requires another reviewer.
+The manual-completion migration below permits ending and scoring their own tasks.
 Run `tests/officer-task-reviewer-management.sql` after the earlier SQL fixtures.
 
 
 ## Optional PEET scores when ending tasks
 
-Apply `supabase/officer-task-scored-ending.sql` after the reviewer-management migration.
-**End task** offers completion with or without PEET scores. Scored completion
-requires all three scores and uses the reason as evaluation feedback. It closes
-the task and saves scores atomically; invalid scores or insufficient evaluation
-permissions leave the task and any pending cancellation request unchanged.
-Advisor-only evaluation of Presidents continues to apply. Unscored completion
-adds no evaluation and does not change the officer's PEET average.
-Run `tests/officer-task-scored-ending.sql` after reviewer-management fixtures.
+Apply `supabase/officer-task-scored-ending.sql` after the reviewer-management migration,
+then apply `supabase/officer-task-manual-completion.sql` after
+`officer-individual-contributions.sql`. Fresh databases include both in `schema.sql`.
+Deploy the website after applying the manual-completion migration.
+
+**End task** defaults to completion with PEET scores and also offers completion
+without scores. Active presidents and advisors can end and score any open task,
+including tasks they participate in, without a submission or reflection. Collaborative
+tasks receive a separate set of three scores for each current participant. A reason
+of 10–2,000 characters is required and becomes evaluation feedback. Completion,
+scores, and pending cancellation resolution save atomically; invalid scores leave
+all records unchanged. Existing submissions are preserved and missing submissions
+are never fabricated. Existing reflections are marked approved with the saved scores.
+
+Completed history offers **Evaluate** or **Adjust scores**, including for previously
+unscored tasks. Adjustments preserve the original completion reason, reviewer,
+and date. Cancelled tasks remain closed. Ordinary officers and disabled reviewers
+cannot use manual completion. The normal AI reflection-review path retains its
+independent reviewer rules; manual completion is the explicit reviewer override.
+
+Run `node --test tests/officer-task-completion.cjs tests/officer-task-peet.cjs tests/peet.cjs`
+and `npx tsc --noEmit`. Run `tests/officer-task-manual-completion.fixture.sql` only in
+an empty disposable local PostgreSQL database; it applies the migration twice and
+checks permissions, individual scores, self-scoring, evidence preservation, score
+adjustments, and transactional rollback.
 
 
 ## Compact task workspace
@@ -362,7 +379,9 @@ support keyboard and screen-reader navigation.
 
 ## Shared officer tasks
 
-Admins can open **Manage participants** from shared-task details or **Edit task** in the admin page and officer workspace. They can remove any participant, including themselves or the primary officer, from in-progress and awaiting-review tasks. Removing the primary officer transfers the role to a remaining teammate; at least one participant must remain. Completed and cancelled tasks retain their membership. Reflections and scores are preserved, and membership changes are audited. Existing installations must apply `supabase/officer-task-participant-removal.sql` after `officer-individual-contributions.sql`; fresh installations include it in `schema.sql`.
+Admins can open **Manage participants** from any open task, including solo tasks and tasks awaiting review. Presidents and advisors can add eligible officers or remove participants, including themselves or the primary officer. Adding someone to a solo task enables individual contribution scoring; adding after submission preserves the shared deliverable and lets the new participant submit their reflection. Removing the primary officer transfers the role to a remaining teammate; at least one participant must remain. Existing reflections and scores are preserved, and changes are audited. Completed and cancelled tasks retain their membership.
+
+Existing installations must apply `supabase/officer-task-participant-removal.sql`, then `supabase/officer-task-participant-addition.sql` after the individual-contribution and manual-completion migrations, before deploying the website. Fresh installations include these changes in `schema.sql`. Run `tests/officer-task-participant-addition.fixture.sql` only in an empty disposable local PostgreSQL database to verify additions, removals, permissions, audit history, primary transfer, and submitted evidence preservation.
 
 Apply `supabase/officer-individual-contributions.sql` after `gea-peet-ai.sql` and the existing shared-task migrations. It is also included in `supabase/schema.sql`.
 
@@ -370,9 +389,9 @@ Reviewers can select **Shared collaborative task** and choose two or more office
 
 A collaboration has one task, deadline, and shared deliverable. The first participant submits the team's deliverable along with their own contribution reflection. Other participants see that the deliverable is already submitted and describe their own work, then answer their own clarification questions. Their reflections never replace the shared deliverable.
 
-Each reflection has its own reviewer questions, recommendation, approved scores, and evaluation. Reviewers select the person they are evaluating. Scores can differ and update only that officer's PEET total. A participant cannot review any contributor on their own collaborative task; tasks involving the President still require an advisor or super admin. Reflections and individual feedback are readable by their author and independent authorized reviewers.
+Each reflection has its own reviewer questions, recommendation, approved scores, and evaluation. Reviewers select the person they are evaluating. Scores can differ and update only that officer's PEET total. A participant cannot review any contributor on their own collaborative task; tasks involving the President still require an advisor or super admin. Reflections are readable by their author and independent authorized reviewers. Active reviewers can read individual evaluations, including while managing their own collaborations.
 
-Approving one contribution does not score anyone else. An officer's own work can show evaluated while teammates still owe reflections; the shared task closes after everyone is evaluated. Existing completed group evaluations retain their historical behavior. Open, unscored shared tasks upgrade to individual contribution scoring. Membership locks after delivery. Manual per-person scoring remains available after a reflection is submitted; task-wide scoring is blocked for these collaborations.
+Approving one contribution does not score anyone else. An officer's own work can show evaluated while teammates still owe reflections; the shared task closes after everyone is evaluated. Existing completed group evaluations retain their historical behavior. Open, unscored shared tasks upgrade to individual contribution scoring. Membership locks after delivery. The normal contribution review requires a reflection. **End task** also supports manual per-person scoring without reflections, including for participating presidents and advisors; see the manual-completion migration above.
 
 New columns distinguish personal evaluation subjects (`peet_evaluations.officer_id`) and shared-task mode (`tasks.individual_peet`). `gea_peet_tasks` is unique per task and student, rather than per task alone. Shared deliverables stay on `tasks`; private reflection answers and their submission timestamp stay on each student's clarification record.
 

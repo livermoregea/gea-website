@@ -20,6 +20,7 @@ import OfficerRoster from "./OfficerRoster";
 import OfficerTaskSubmission from "./OfficerTaskSubmission";
 import OfficerTaskPeet from "./OfficerTaskPeet";
 import OfficerTaskHistory from "./OfficerTaskHistory";
+import OfficerTaskCompletion from "./OfficerTaskCompletion";
 import TaskSection from "./TaskSection";
 import TaskPeoplePicker from "./TaskPeoplePicker";
 import OfficerTopicNavigation, { type OfficerTopic } from "./OfficerTopicNavigation";
@@ -55,7 +56,6 @@ export default function OfficerBoard({ profile, profiles, tasks, evaluations, tr
   const [createSharedTask, setCreateSharedTask] = useState(false);
   const [saving, setSaving] = useState(false);
   const [aiBusy, setAiBusy] = useState(false);
-  const [endWithScore, setEndWithScore] = useState(false);
   const [refreshing, startTransition] = useTransition();
   const [backgroundRefreshing, startBackgroundRefresh] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -192,7 +192,7 @@ export default function OfficerBoard({ profile, profiles, tasks, evaluations, tr
       } catch { /* Keep working without storage. */ }
       setTaskDraft(emptyTaskDraft());
     }
-    setCreateSharedTask(false); setTaskPeople(next.kind === "edit" ? officerTaskPeople(next.task) : [profile.id]); setEndWithScore(false); setError(null); setNotice(""); setAssignmentSearch(""); setAssignees(next.kind === "edit" ? [next.task.assigned_to] : officers.some(person => person.id === selectedOfficer) ? [selectedOfficer] : []); setAction(next); }
+    setCreateSharedTask(false); setTaskPeople(next.kind === "edit" ? officerTaskPeople(next.task) : [profile.id]); setError(null); setNotice(""); setAssignmentSearch(""); setAssignees(next.kind === "edit" ? [next.task.assigned_to] : officers.some(person => person.id === selectedOfficer) ? [selectedOfficer] : []); setAction(next); }
   async function mutate(name: string, args: Record<string, unknown>, message: string) {
     setSaving(true); setError(null); setNotice("");
     try {
@@ -270,7 +270,7 @@ export default function OfficerBoard({ profile, profiles, tasks, evaluations, tr
     </details>;
   }
   function manageParticipants(task: OfficerTask) {
-    return admin && !task.cancelled_at && task.status !== "completed" && officerTaskPeople(task).length > 1
+    return admin && !task.cancelled_at && task.status !== "completed"
       ? <button type="button" className={styles.secondary} disabled={busy} onClick={() => openAction({ kind: "people", task })}>Manage participants<span className="sr-only"> for {task.title}</span></button>
       : null;
   }
@@ -357,6 +357,7 @@ export default function OfficerBoard({ profile, profiles, tasks, evaluations, tr
           <div className={styles.taskDetails}><p>{task.description}</p>{workLink(task)}</div>
         </details>
         {canEvaluate(task) ? <button className={styles.primary} disabled={busy} onClick={() => openAction({ kind: "review", task })}>Evaluate<span className="sr-only"> {task.title}</span></button> : <span className={styles.badge}>{isOfficerTaskParticipant(task, profile.id) ? "Another reviewer required" : "Advisor review required"}</span>}
+        <button className={styles.secondary} disabled={busy} onClick={() => openAction({ kind: "end", task })}>End task<span className="sr-only"> {task.title}</span></button>
       </div>)}
     </TaskSection>}
     <TaskSection key={`active-${disclosureScope}`} title={admin ? "Active tasks" : "To complete"} count={activeTasks.length} collapsible={false}>
@@ -369,7 +370,7 @@ export default function OfficerBoard({ profile, profiles, tasks, evaluations, tr
             <div className={styles.actions}>
               {task.status === "in_progress" && isOfficerTaskParticipant(task, profile.id) && <a className={styles.secondary} href={`/operations?view=blockers&task=${task.id}#task-help`}>Blocked / need help</a>}
               {canEditOfficerTask(task, profile.id, admin) && <button className={styles.secondary} disabled={busy} onClick={() => openAction({ kind: "edit", task })}>Edit<span className="sr-only"> {task.title}</span></button>}
-              {admin && !isOfficerTaskParticipant(task, profile.id) && <button className={styles.secondary} disabled={busy} onClick={() => openAction({ kind: "end", task })}>End task<span className="sr-only"> {task.title}</span></button>}
+              {admin && <button className={styles.secondary} disabled={busy} onClick={() => openAction({ kind: "end", task })}>End task<span className="sr-only"> {task.title}</span></button>}
               <button className={styles.secondary} disabled={busy || (isOfficerTaskParticipant(task, profile.id) && cancellationRequests.some(request => request.task_id === task.id && request.status === "pending"))} onClick={() => openAction({ kind: "cancel", task })}>{isOfficerTaskParticipant(task, profile.id) ? "Request cancellation" : "Cancel task"}<span className="sr-only"> {task.title}</span></button>
             </div>
           </div>
@@ -378,10 +379,10 @@ export default function OfficerBoard({ profile, profiles, tasks, evaluations, tr
         {isOfficerTaskParticipant(task, profile.id) && <button className={styles.primary} disabled={busy} onClick={() => openAction({ kind: "submit", task })}>{needsTaskContribution(task, profile.id) ? "Add my reflection" : clarificationTaskIds.includes(task.id) ? "Answer questions" : "Submit work"}<span className="sr-only"> for {task.title}</span></button>}
       </div>)}
     </TaskSection>
-    {waitingTasks.length > 0 && <TaskSection key={`waiting-${disclosureScope}`} title="Awaiting review" count={waitingTasks.length} defaultOpen={Boolean(taskQuery)}>{waitingTasks.map(task => <div className={styles.taskWorkRow} key={task.id}><div><strong>{task.title}</strong><p className={styles.rowMeta}>Submitted {dateLabel(task.submitted_at)}</p></div><button className={styles.secondary} disabled={busy} onClick={() => openAction({ kind: "submit", task })}>View submission<span className="sr-only"> for {task.title}</span></button></div>)}</TaskSection>}
+    {waitingTasks.length > 0 && <TaskSection key={`waiting-${disclosureScope}`} title="Awaiting review" count={waitingTasks.length} defaultOpen={Boolean(taskQuery)}>{waitingTasks.map(task => <div className={styles.taskWorkRow} key={task.id}><div><strong>{task.title}</strong><p className={styles.rowMeta}>Submitted {dateLabel(task.submitted_at)}</p></div><button className={styles.secondary} disabled={busy} onClick={() => openAction({ kind: "submit", task })}>View submission<span className="sr-only"> for {task.title}</span></button>{admin && <button className={styles.secondary} disabled={busy} onClick={() => openAction({kind:"end",task})}>End task<span className="sr-only"> {task.title}</span></button>}</div>)}</TaskSection>}
     {pendingRequests.length > 0 && <TaskSection key={`pending-${disclosureScope}`} title="Cancellation requests" count={pendingRequests.length} hint="Pending">{pendingRequests.map(requestRow)}</TaskSection>}
     <div className={styles.taskSummary} aria-label="Task summary"><article><h3>PEET /100</h3><strong>{summary.score === null ? "—" : summary.score.toFixed(1)}</strong></article><article><h3>Active</h3><strong>{summary.active}</strong></article><article><h3>Completed</h3><strong>{summary.completed}</strong></article></div>
-    <OfficerTaskHistory key={`history-${disclosureScope}`} tasks={matchingTasks} evaluations={evaluations} peopleNames={peopleNames} defaultOpen={!!taskQuery} subjectId={overview ? undefined : selectedOfficer} admin={admin} actorId={profile.id} busy={busy} canEvaluate={canEvaluate} onReview={task => openAction({kind:"review",task})} onCancel={task => openAction({kind:"cancel",task})} />
+    <OfficerTaskHistory key={`history-${disclosureScope}`} tasks={matchingTasks} evaluations={evaluations} peopleNames={peopleNames} defaultOpen={!!taskQuery} subjectId={overview ? undefined : selectedOfficer} admin={admin} actorId={profile.id} busy={busy} canEvaluate={() => true} onReview={task => openAction({kind:"end",task})} onCancel={task => openAction({kind:"cancel",task})} />
     {pastRequests.length > 0 && <TaskSection key={`past-${disclosureScope}`} title="Past cancellation requests" count={pastRequests.length} defaultOpen={!!taskQuery}>{pastRequests.map(requestRow)}</TaskSection>}
     {cancelledTasks.length > 0 && <TaskSection key={`cancelled-${disclosureScope}`} title="Cancelled tasks" count={cancelledTasks.length} defaultOpen={!!taskQuery}>
       {cancelledTasks.map(task => <details className={styles.taskDisclosure} key={task.id}>
@@ -421,11 +422,24 @@ export default function OfficerBoard({ profile, profiles, tasks, evaluations, tr
       {action.kind === "people" && admin && <div className={styles.form}>
         <h2 className={styles.modalTitle}>Manage participants</h2>
         <p>{action.task.title}</p>
-        <p>Remove someone from this task. Existing reflections and scores are kept. Removing the primary officer transfers that role to a remaining teammate.</p>
+        <p>Add or remove officers on this task. Existing reflections and scores are kept. Removing the primary officer transfers that role to a remaining teammate.</p>
         <ul>{officerTaskPeople(action.task).map(id => <li key={id}>
           <span>{peopleNames[id] || "Former officer"}{id === action.task.assigned_to ? " · Primary officer" : ""}</span>{" "}
           <button type="button" className={styles.secondary} disabled={busy || officerTaskPeople(action.task).length < 2} onClick={() => void mutate("remove_officer_task_participant", { p_task_id: action.task.id, p_officer_id: id }, `${peopleNames[id] || "Officer"} removed from the task.`)}>Remove<span className="sr-only"> {peopleNames[id] || "officer"} from {action.task.title}</span></button>
         </li>)}</ul>
+        <form onSubmit={event => {
+          event.preventDefault();
+          const fields = new FormData(event.currentTarget);
+          void mutate("add_officer_task_participant", { p_task_id: action.task.id, p_officer_id: fields.get("officer_id") }, "Officer added to the task.");
+        }}>
+          <fieldset disabled={busy || officerTaskPeople(action.task).length >= 100}>
+            <label>Add an officer<select name="officer_id" required defaultValue="">
+              <option value="" disabled>Choose an officer</option>
+              {officers.filter(person => !isOfficerTaskParticipant(action.task, person.id)).map(person => <option key={person.id} value={person.id}>{person.name}{person.position ? ` · ${person.position}` : ""}</option>)}
+            </select></label>
+            <button className={styles.primary} disabled={busy || !officers.some(person => !isOfficerTaskParticipant(action.task, person.id))}>Add participant</button>
+          </fieldset>
+        </form>
         <div className={styles.modalActions}><button type="button" className={styles.secondary} disabled={busy} onClick={closeAction}>Close</button></div>
       </div>}
       {action.kind === "submit" && <OfficerTaskPeet peopleNames={peopleNames} key={`submit-${action.task.id}`} officerTask={action.task} actorId={profile.id} mode="submit" onBusyChange={setAiBusy}
@@ -437,30 +451,7 @@ export default function OfficerBoard({ profile, profiles, tasks, evaluations, tr
         <p>Describe your completed work, add a supporting link, or both. {officerTaskPeople(action.task).length > 1 ? "The deliverable is shared, but each participant must submit their own contribution reflection for an individual PEET score." : "After submission, you can no longer edit this task."}</p>
         <div className={styles.modalActions}><button type="button" className={styles.secondary} disabled={busy} onClick={() => setAction(null)}>Cancel</button><button className={styles.primary} disabled={busy}>{busy ? "Submitting…" : "Submit for review"}</button></div>
       </form>} />}
-      {action.kind === "end" && admin && <form className={styles.form} onSubmit={event => {
-        event.preventDefault();
-        const fields = new FormData(event.currentTarget);
-        void mutate(endWithScore ? "end_officer_task_with_evaluation" : "end_officer_task", {
-          p_task_id: action.task.id, p_notes: fields.get("notes"),
-          ...(endWithScore ? { p_efficiency: Number(fields.get("efficiency")), p_effectiveness: Number(fields.get("effectiveness")), p_time: Number(fields.get("time")) } : {}),
-        }, endWithScore ? "Task completed and PEET scores saved." : "Task ended and moved to completed history. No PEET score was added.");
-      }}>
-        <h2 className={styles.modalTitle}>End this task</h2><p>{action.task.title} · {ownerName(action.task)}</p>
-        <p>Complete this task with or without a PEET score. Collaborative tasks must be evaluated per participant through their contribution reviews; ending them here adds no shared score.</p>
-        <fieldset disabled={busy}>
-          <label>Completion option<select value={endWithScore ? "scored" : "unscored"} onChange={event => setEndWithScore(event.target.value === "scored")}>
-            <option value="unscored">Complete without a PEET score</option>
-            <option value="scored" disabled={action.task.individual_peet || !canEvaluate(action.task)}>Complete with PEET scores</option>
-          </select></label>
-          {!canEvaluate(action.task) && <p>An advisor must enter PEET scores for this officer.</p>}
-          {endWithScore && <fieldset><legend>PEET scores · 1.0–4.0 (3.0 = Meets Expectations)</legend>
-            <div className={styles.scoreInputs}>{(["efficiency", "effectiveness", "time"] as const).map(pillar => <label key={pillar}>{pillar[0].toUpperCase() + pillar.slice(1)}<input name={pillar} type="number" required min="1" max="4" step="0.1" /></label>)}</div>
-            <p>These scores count toward the officer’s overall PEET score.</p>
-          </fieldset>}
-          <label>{endWithScore ? "Reason and feedback" : "Reason"}<textarea name="notes" required minLength={10} maxLength={2000} rows={4} /></label>
-        </fieldset>
-        <div className={styles.modalActions}><button type="button" className={styles.secondary} disabled={busy} onClick={() => setAction(null)}>Keep task active</button><button className={styles.primary} disabled={busy}>{endWithScore ? "Complete and save scores" : "Complete without a score"}</button></div>
-      </form>}
+      {action.kind === "end" && admin && <OfficerTaskCompletion key={`end-${action.task.id}`} task={action.task} peopleNames={peopleNames} evaluations={evaluations} busy={busy} onCancel={closeAction} onSave={(rpc, args, message) => { void mutate(rpc, args, message); }} />}
       {action.kind === "cancel" && <form className={styles.form} onSubmit={event => { event.preventDefault(); const reason = new FormData(event.currentTarget).get("reason"); void mutate(isOfficerTaskParticipant(action.task, profile.id) ? "request_officer_task_cancellation" : "cancel_officer_task", { p_task_id: action.task.id, p_reason: reason }, isOfficerTaskParticipant(action.task, profile.id) ? "Cancellation requested. Continue the task until a reviewer approves." : "Task cancelled. Its history has been preserved."); }}>
         <h2 className={styles.modalTitle}>{isOfficerTaskParticipant(action.task, profile.id) ? "Request cancellation" : "Cancel this task"}</h2><p>{action.task.title}</p><p>{isOfficerTaskParticipant(action.task, profile.id) ? "Explain what changed and what support you need. Another reviewer must approve before this task closes." : "Record the reason. The task and its evaluation remain in the history, and cancelled tasks stop counting toward PEET."}</p>
         <label>Reason<textarea name="reason" required minLength={10} maxLength={2000} disabled={busy} rows={4} /></label><div className={styles.modalActions}><button type="button" className={styles.secondary} disabled={busy} onClick={() => setAction(null)}>Keep task</button><button className={styles.primary} disabled={busy}>{isOfficerTaskParticipant(action.task, profile.id) ? "Send request" : "Confirm cancellation"}</button></div>
