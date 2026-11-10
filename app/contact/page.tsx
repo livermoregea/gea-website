@@ -1,5 +1,7 @@
 import { GEA_DONATION_URL } from "@/lib/donations";
 import Link from "next/link";
+import Image from "next/image";
+import { downtownArchitecture } from "@/lib/academy-photos";
 import { SocialIcon, socialLinks } from "@/components/SocialIcons";
 
 const counselingServicesUrl =
@@ -19,36 +21,42 @@ const geaCoordinators = [
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
-      <div className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Contact Us</p>
-        <h1 className="mt-4 font-display text-3xl font-medium text-forest sm:text-4xl md:text-5xl">
-          GEA contact page
-        </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-graphite/80 sm:text-base">
-          Use this page for GEA coordinators, the GEA email, the official counseling-services
-          page, and our social media links.
-        </p>
+      <div className="grid items-center gap-8 lg:grid-cols-2">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Contact Us</p>
+          <h1 className="mt-4 font-display text-3xl font-medium text-forest sm:text-4xl md:text-5xl">
+            Get in touch with GEA
+          </h1>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-graphite/80 sm:text-base">
+            Have a question about joining GEA, our courses, or getting involved?
+            Reach a coordinator or email the academy below.
+          </p>
+        </div>
+        <figure className="overflow-hidden rounded-2xl bg-white ring-1 ring-forest/10">
+          <div className="relative aspect-[4/3]">
+            <Image src={downtownArchitecture.photos[1].src} alt={downtownArchitecture.photos[1].alt} fill priority sizes="(min-width: 1024px) 550px, 100vw" className="object-cover" />
+          </div>
+          <figcaption className="px-5 py-4 text-sm text-forest">GEA juniors pause for a group photo during a walking tour exploring downtown Livermore’s historic buildings and architectural styles.</figcaption>
+        </figure>
       </div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="space-y-6">
           <section className="rounded-sm bg-paper p-5 ring-1 ring-forest/10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">GEA Coordinators</p>
+            <h2 className="font-display text-xl text-forest">GEA coordinators</h2>
             <div className="mt-5 grid gap-4">
               {geaCoordinators.map((contact) => (
                 <div key={contact.email} className="rounded-sm border border-forest/10 bg-forest/[0.03] p-4">
-                  <p className="font-display text-lg text-forest">{contact.name}</p>
+                  <h3 className="font-display text-lg text-forest">{contact.name}</h3>
                   <p className="mt-1 text-xs uppercase tracking-[0.15em] text-accent">GEA Coordinator</p>
-                  <p className="mt-2 text-sm text-graphite/80">{contact.email}</p>
+                  <a href={`mailto:${contact.email}`} className="mt-2 inline-flex min-h-11 items-center text-sm text-forest underline underline-offset-4">{contact.email}</a>
                 </div>
               ))}
             </div>
           </section>
 
           <section className="rounded-sm bg-paper p-5 ring-1 ring-forest/10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-              Livermore High Counseling Services
-            </p>
+            <h2 className="font-display text-xl text-forest">Livermore High counseling services</h2>
             <div className="mt-4 rounded-sm border border-forest/10 bg-forest/[0.03] p-4">
               <p className="font-display text-lg text-forest">Official counselor list</p>
               <p className="mt-2 text-sm leading-relaxed text-graphite/80">
@@ -61,7 +69,7 @@ export default function ContactPage() {
                 rel="noreferrer"
                 className="mt-4 inline-flex min-h-11 items-center justify-center rounded-sm border border-forest/15 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-forest transition hover:bg-forest/[0.03]"
               >
-                Open Counseling Page
+                Open Counseling Page<span className="sr-only"> (opens in a new tab)</span>
               </Link>
               <div className="mt-5 border-t border-forest/15 pt-4">
                 <p className="text-sm leading-relaxed text-graphite/80">For school enrollment or transfers, visit the district’s official information page.</p>
@@ -71,10 +79,10 @@ export default function ContactPage() {
           </section>
 
           <section className="rounded-sm bg-paper p-5 ring-1 ring-forest/10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">General Contact</p>
+            <h2 className="font-display text-xl text-forest">General contact</h2>
             <div className="mt-4 rounded-sm border border-forest/10 bg-forest/[0.03] p-4">
               <p className="font-display text-lg text-forest">Green Engineering Academy</p>
-              <p className="mt-1 text-sm text-graphite/80">livermoregea@gmail.com</p>
+              <a href="mailto:livermoregea@gmail.com" className="mt-1 inline-flex min-h-11 items-center text-sm text-forest underline underline-offset-4">livermoregea@gmail.com</a>
             </div>
           </section>
         </div>
@@ -91,7 +99,7 @@ export default function ContactPage() {
             </a>
           </section>
           <div className="rounded-sm bg-forest/[0.03] p-5 ring-1 ring-forest/10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Social Media</p>
+            <h2 className="font-display text-xl text-forest">Social media</h2>
             <p className="mt-2 text-sm leading-relaxed text-graphite/80">
               Follow GEA on our official channels.
             </p>
@@ -103,7 +111,7 @@ export default function ContactPage() {
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-3 rounded-full border border-forest/10 bg-paper px-4 py-2 text-forest transition hover:border-gold hover:bg-paper/90"
-                  aria-label={social.label}
+                  aria-label={`${social.label} (opens in a new tab)`}
                 >
                   <SocialIcon icon={social.icon} className="h-5 w-5" />
                   <span className="font-mono text-xs uppercase tracking-[0.15em]">{social.label}</span>
@@ -113,7 +121,7 @@ export default function ContactPage() {
           </div>
 
           <div className="rounded-sm bg-paper p-5 ring-1 ring-forest/10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Need Help?</p>
+            <h2 className="font-display text-xl text-forest">Need help?</h2>
             <p className="mt-2 text-sm leading-relaxed text-graphite/80">
               If you are not sure who to contact, start with the general GEA email and we will point
               you in the right direction.

@@ -14,9 +14,9 @@ import { hasSupabaseConfig } from "@/lib/supabase/config";
 const links = [
   { href: "/", label: "Home" },
   { href: "/curriculum", label: "Curriculum" },
+  { href: "/community", label: "Community" },
   { href: "/leadership", label: "Leadership" },
   ...(BUILDERS_ENABLED ? [{ href: "/builders", label: "Builders" }] : []),
-  { href: "/volunteer", label: "Volunteer" },
   { href: "/qa", label: "Q&A" },
   { href: "/contact", label: "Contact" },
 ];
@@ -133,7 +133,7 @@ export default function Nav() {
                 key={l.href}
                 href={l.href}
                 aria-current={pathname === l.href || (l.href !== "/" && pathname.startsWith(`${l.href}/`)) ? "page" : undefined}
-                className="inline-flex min-h-11 items-center rounded-sm font-mono text-xs uppercase tracking-[0.15em] text-forestdeep transition hover:text-forest aria-[current=page]:text-forest"
+                className="inline-flex min-h-11 items-center rounded-sm font-mono text-xs uppercase tracking-[0.15em] text-forestdeep transition hover:text-forest aria-[current=page]:text-forest aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
               >
                 {l.label}
               </Link>
@@ -200,7 +200,7 @@ export default function Nav() {
         {open && (
           <nav
             id="mobile-nav"
-            className="mt-3 grid gap-2 rounded-sm border border-forest/10 bg-paper p-3 xl:hidden"
+            className="mt-3 grid max-h-[calc(100dvh-6rem)] gap-2 overflow-y-auto rounded-sm border border-forest/10 bg-paper p-3 xl:hidden"
             aria-label="Mobile primary"
           >
             {links.map((l) => (
@@ -209,7 +209,7 @@ export default function Nav() {
                 href={l.href}
                 onClick={() => setOpen(false)}
                 aria-current={pathname === l.href || (l.href !== "/" && pathname.startsWith(`${l.href}/`)) ? "page" : undefined}
-                className="flex min-h-11 items-center justify-start rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] text-forestdeep transition hover:bg-forest/[0.06] aria-[current=page]:bg-forest/[0.08]"
+                className="flex min-h-11 items-center justify-start rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] text-forestdeep transition hover:bg-forest/[0.06] aria-[current=page]:bg-forest/[0.08] aria-[current=page]:font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-4"
               >
                 {l.label}
               </Link>

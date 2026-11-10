@@ -56,7 +56,7 @@ export default async function RootLayout({
       <body className="flex min-h-screen flex-col font-body antialiased" suppressHydrationWarning>
         <a
           href="#content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-gold focus:px-4 focus:py-2 focus:text-forestdeep"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:inline-flex focus:min-h-11 focus:items-center focus:bg-gold focus:px-4 focus:py-2 focus:text-forestdeep"
         >
           Skip to content
         </a>

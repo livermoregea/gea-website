@@ -168,7 +168,7 @@ export default function SSPChallenge() {
         <p className="mt-2 text-sm leading-relaxed text-graphite/80">Have your materials ready before starting in step 3. Once started, your 10 minutes run continuously.</p>
         <button
           type="button"
-          aria-label="Build time. Hold for three seconds for GEA controls."
+          aria-label={`${display} build time remaining. Hold for three seconds for GEA controls.`}
           aria-expanded={staffControls}
           aria-controls="ssp-staff-controls"
           disabled={!ready}

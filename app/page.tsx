@@ -1,5 +1,6 @@
 import { GEA_DONATION_URL } from "@/lib/donations";
 import Link from "next/link";
+import Image from "next/image";
 import AcademyPhotoGallery from "@/components/AcademyPhotoGallery";
 import CommunityProjectCards from "@/components/CommunityProjectCards";
 import HomeHighlights from "@/components/HomeHighlights";
@@ -84,6 +85,12 @@ export default function HomePage() {
             <h2 id="academy-difference-heading" className="mt-4 font-display text-3xl leading-tight sm:text-4xl">A place to learn.<br/>A team to grow with.</h2>
             <p className="mt-5 text-base leading-relaxed text-paper/85">Engineering is part of your whole high school experience—from the people beside you to the tools in your hands.</p>
             <Link href="/curriculum" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-goldlight px-5 py-3 text-sm font-medium text-forestdeep transition hover:bg-paper">Get to know the pathway <span aria-hidden="true" className="ml-3">→</span></Link>
+            <figure className="mt-7">
+              <div className="relative aspect-video overflow-hidden rounded-xl">
+                <Image src="/images/homepage/IMG_6195.JPG" alt="Two GEA students assembling a wooden shelving unit outside a classroom" fill sizes="(min-width: 1024px) 380px, 100vw" className="object-cover" />
+              </div>
+              <figcaption className="mt-3 text-sm leading-relaxed text-paper/85">Working together to turn a design into something useful.</figcaption>
+            </figure>
           </div>
           <div className="grid gap-6 sm:grid-cols-2">
             {benefits.map(b => (
@@ -135,7 +142,7 @@ export default function HomePage() {
       <section aria-labelledby="community-heading" className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 md:pt-16">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-forest/80">Beyond the classroom</p>
         <h2 id="community-heading" className="mt-3 font-display text-3xl font-medium text-forestdeep sm:text-4xl">Community In Action</h2>
-        <p className="mt-4 max-w-2xl leading-relaxed text-graphite/80">Sharing engineering through hands-on projects with our community.</p>
+        <p className="mt-4 max-w-2xl leading-relaxed text-graphite/80">Sharing what we know, learning from others, and bringing fresh ideas and connections back to GEA.</p>
         <div className="dim-divider mt-6" />
         <CommunityProjectCards />
         <Link href="/community" className="mt-8 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.15em] text-forest underline decoration-gold underline-offset-4 transition hover:text-forestdeep">

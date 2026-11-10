@@ -2,17 +2,17 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { seniorCapstone, residentialPlanning, downtownArchitecture, junctionStemNight } from "@/lib/academy-photos";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const slides = [
-  { src: "/images/homepage/IMG_3673.jpg", alt: "GEA students presenting hands-on activities in a school auditorium" },
-  { src: "/images/homepage/IMG_6537.jpg", alt: "GEA students working together at a classroom laptop" },
-  { src: "/images/homepage/IMG_6218.JPG", alt: "A GEA student developing a CAD model in class" },
+  seniorCapstone.photos[0],
   { src: "/images/homepage/IMG_3809.jpg", alt: "GEA students collaborating around laptops at a classroom table" },
-  { src: "/images/homepage/IMG_6195.JPG", alt: "Two GEA students assembling a wooden shelving unit outside a classroom" },
-  { src: "/images/homepage/IMG_6546.jpg", alt: "A GEA student working on an architectural design" },
-  { src: "/images/homepage/IMG_6589.jpg", alt: "A GEA student working on an architectural elevation in Revit" },
-  { src: "/images/homepage/IMG_3813.jpg", alt: "GEA students working in small groups throughout a science classroom" },
+  residentialPlanning.photos[0],
+  downtownArchitecture.photos[0],
+  junctionStemNight.photos[0],
+  { src: "/images/homepage/IMG_3673.jpg", alt: "GEA students presenting in a school auditorium" },
+  seniorCapstone.photos[6],
 ];
 
 export default function HomeHeroCarousel({ className = "" }: { className?: string }) {

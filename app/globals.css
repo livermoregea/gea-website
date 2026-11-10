@@ -124,7 +124,8 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   box-shadow: 0 0 0 3px #FFFFFF !important;
 }
 html { scroll-padding-top: 7rem; }
-main, .grid > *, .flex > *, .inline-flex > * { min-width: 0; }
+/* Let content shrink without overriding the minimum hit area of buttons. */
+main, .grid > :not(button), .flex > :not(button), .inline-flex > :not(button) { min-width: 0; }
 p, h1, h2, h3, h4, dd, a, li, span { overflow-wrap: anywhere; }
 button, a.inline-flex { overflow-wrap: break-word; }
 a.inline-flex, button { max-width: 100%; }

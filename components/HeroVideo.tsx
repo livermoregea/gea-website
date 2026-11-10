@@ -21,7 +21,7 @@ export default function HeroVideo() {
           <source src="/images/ssp/headervideo/header.mp4" type="video/mp4" />
         </video>
       </div>
-      <button type="button" onClick={() => setPaused(!isPaused)} className="absolute bottom-4 right-4 z-20 min-h-11 rounded-full border border-paper/30 bg-forestdeep/95 px-4 py-2 text-sm text-paper sm:bottom-6 sm:right-6" aria-label={isPaused ? "Play background video" : "Pause background video"}>{isPaused ? "Play video" : "Pause video"}</button>
+      <button type="button" onClick={() => setPaused(!isPaused)} className="absolute bottom-4 right-4 z-20 min-h-11 rounded-full border border-paper/30 bg-forestdeep/95 px-4 py-2 text-sm text-paper sm:bottom-6 sm:right-6">{isPaused ? "Play background video" : "Pause background video"}</button>
     </>
   );
 }

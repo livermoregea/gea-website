@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { junctionStemNight } from "@/lib/academy-photos";
 import CommunityProjectCards from "@/components/CommunityProjectCards";
 
 export const metadata: Metadata = {
@@ -17,22 +18,22 @@ export default function CommunityPage() {
             <Link href="/" className="inline-flex min-h-11 items-center text-sm text-paper/85 transition hover:text-goldlight"><span aria-hidden="true" className="mr-2">←</span> Back to home</Link>
             <p className="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-goldlight">Beyond the classroom</p>
             <h1 className="mt-4 font-display text-4xl font-medium leading-tight sm:text-6xl">Community<br/><span className="text-goldlight">in action.</span></h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/85 sm:text-lg">Engineering connects us to the world around us. Explore the projects where GEA students bring ideas to life and share hands-on science with our community.</p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/85 sm:text-lg">Engineering connects us to the world around us. GEA students share hands-on science, attend community events, and learn from others to find new ways to improve the academy.</p>
           </div>
           <figure className="overflow-hidden rounded-2xl bg-paper/5 ring-1 ring-paper/20">
-            <div className="relative aspect-[4/3]">
-              <Image src="/images/ssp/headervideo/poster.jpg" alt="GEA students sharing a hands-on science activity with families at Stockmens Park" fill priority sizes="(min-width: 1024px) 550px, 100vw" className="object-cover" />
+            <div className="relative aspect-video">
+              <Image src={junctionStemNight.photos[0].src} alt={junctionStemNight.photos[0].alt} fill priority sizes="(min-width: 1024px) 550px, 100vw" className="object-contain" />
             </div>
-            <figcaption className="px-5 py-4 text-sm text-paper/90">A shared table. A hands-on challenge. Science for everyone.</figcaption>
+            <figcaption className="px-5 py-4 text-sm text-paper/90">Index card boats, curious builders, and a 35-marble success at Junction STEM Night.</figcaption>
           </figure>
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
         <section aria-labelledby="community-projects-heading">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-forest/80">Explore our outreach</p>
-          <h2 id="community-projects-heading" className="mt-3 font-display text-3xl text-forestdeep sm:text-4xl">Explore the projects</h2>
-          <p className="mt-4 max-w-2xl leading-relaxed text-graphite/80">See what we&apos;re building, teaching, and exploring beyond our campus.</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-forest/80">Outreach & connections</p>
+          <h2 id="community-projects-heading" className="mt-3 font-display text-3xl text-forestdeep sm:text-4xl">Learning and sharing beyond campus</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-graphite/80">From leading science activities to attending events, our community gives us opportunities to share ideas, build connections, and keep learning.</p>
           <div className="dim-divider mt-6" />
           <CommunityProjectCards />
         </section>
