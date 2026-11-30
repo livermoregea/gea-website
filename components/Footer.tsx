@@ -1,10 +1,15 @@
+"use client";
+
+import seasonal from "./seasonal-appearance.module.css";
+import { useChristmasTheme } from "./SeasonalAppearance";
 import { GEA_DONATION_URL } from "@/lib/donations";
 import Link from "next/link";
 import { SocialIcon, socialLinks } from "@/components/SocialIcons";
 
 export default function Footer() {
+  const festive = useChristmasTheme();
   return (
-    <footer className="border-t border-forest/10 bg-forest text-paper/85">
+    <footer className={`border-t border-forest/10 bg-forest text-paper/85 ${festive ? seasonal.seasonalFooter : ""}`}>
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-start">
           <div>

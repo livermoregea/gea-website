@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import { ChristmasEffects } from "@/components/SeasonalAppearance";
 import Nav from "@/components/Nav";
 import { WorkspaceActivityProvider } from "@/components/WorkspaceActivityProvider";
 import Footer from "@/components/Footer";
@@ -63,6 +64,7 @@ export default async function RootLayout({
         <WorkspaceActivityProvider>
         <Nav />
         <SiteAnnouncements initialAnnouncements={initialAnnouncements} />
+        <ChristmasEffects />
         <main id="content" tabIndex={-1} className="min-w-0 flex-1">
           {children}
         </main>

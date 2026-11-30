@@ -170,9 +170,9 @@ export default function HomePage() {
         <div className="flex flex-col gap-5 rounded-xl border border-forest/15 bg-forest/[0.04] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
           <div>
             <h2 id="admissions-heading" className="font-display text-xl text-forestdeep sm:text-2xl">Interested in GEA?</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-graphite/80"><strong className="font-semibold text-forest">Applications open in late November.</strong> Have questions about the program? Get in touch.</p>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-graphite/80">Apply to the Green Engineering Academy and find transfer and enrollment information.</p>
           </div>
-          <Link href="/contact" className="inline-flex min-h-11 w-fit shrink-0 items-center justify-center rounded-full bg-forest px-5 py-3 text-sm font-medium text-paper transition hover:bg-forestdeep focus-visible:outline-forest">Ask a question <span aria-hidden="true" className="ml-3">→</span></Link>
+          <Link href="/applications" className="inline-flex min-h-11 w-fit shrink-0 items-center justify-center rounded-full bg-forest px-5 py-3 text-sm font-medium text-paper transition hover:bg-forestdeep focus-visible:outline-forest">GEA Applications</Link>
         </div>
       </section>
     </div>

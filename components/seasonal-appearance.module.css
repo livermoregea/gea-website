@@ -1,0 +1,335 @@
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.snow i {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fffdf4;
+  box-shadow: 0 0 2px 1px rgb(25 61 47 / 35%);
+  opacity: var(--alpha);
+  animation: fall var(--duration) var(--delay) linear infinite;
+}
+
+.snow[data-paused="true"] i {
+  animation-play-state: paused;
+}
+
+@keyframes fall {
+  from { transform: translate3d(0, -12px, 0); }
+  42% { transform: translate3d(var(--drift), 42dvh, 0); }
+  76% { transform: translate3d(0, 76dvh, 0); }
+  to { transform: translate3d(var(--drift), calc(100dvh + 12px), 0); }
+}
+
+.trim {
+  position: absolute;
+  bottom: -6px;
+  inset-inline: 0;
+  height: 12px;
+  pointer-events: none;
+}
+
+.trim[data-garland="true"] {
+  background: repeating-linear-gradient(68deg, #1a4534 0 5px, #254e39 5px 8px, #316047 8px 10px, #254e39 10px 13px);
+  border-radius: 0 0 45% 45% / 0 0 50% 50%;
+}
+
+.trim[data-lights="true"]::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image: radial-gradient(circle at 10px 5px, #fff4c2 0 2px, #e8b85e 3px, transparent 6px),
+    radial-gradient(circle at 32px 7px, #b83f37 0 2px, #7d2e28 3px, transparent 4px);
+  background-size: 45px 12px;
+}
+
+.greetingPosition {
+  position: relative;
+  z-index: 30;
+  height: 0;
+  pointer-events: none;
+}
+
+.greeting {
+  position: absolute;
+  top: 12px;
+  right: 1rem;
+  max-width: calc(100% - 2rem);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #173b2e;
+  color: #fff2d1;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 767px), (update: slow), (pointer: coarse) {
+  .snow i:nth-child(n + 23) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .snow { display: none; }
+}
+
+.seasonalLogoSlot {
+  width: 2.875rem;
+}
+
+.seasonalNavbarLogo {
+  width: 2.875rem;
+  height: 2.875rem;
+  translate: 0 -2px;
+  max-width: none;
+  flex: none;
+  object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  .seasonalLogoSlot { width: 3.375rem; }
+  .seasonalNavbarLogo {
+    width: 3.375rem;
+    height: 3.375rem;
+  }
+}
+
+.seasonalHeader {
+  border-bottom-color: #a23730;
+}
+
+/* Apply each treatment by content role within the public page shell. */
+.seasonalHeader ~ :global(#content),
+.seasonalFooter {
+  --season-evergreen: #123b2d;
+  --season-cranberry: #732f36;
+  --season-gold: #d8ad5c;
+  --season-ribbon: linear-gradient(90deg, #295541, #d8ad5c 49%, #893e42);
+}
+
+.seasonalHeader ~ :global(#content) {
+  background:
+    radial-gradient(ellipse at 0 20rem, rgb(216 173 92 / 17%), transparent 29rem),
+    radial-gradient(ellipse at 100% 45%, rgb(18 59 45 / 9%), transparent 33rem),
+    #faf6ec;
+}
+
+.seasonalHeader ~ :global(#content) :where(h1)::after,
+.seasonalHeader ~ :global(#content) :where(h2[id])::after {
+  content: "";
+  display: block;
+  width: 3.75rem;
+  height: 0.25rem;
+  margin-top: 0.55rem;
+  background:
+    linear-gradient(90deg, transparent 44%, var(--season-gold) 44% 56%, transparent 56%),
+    var(--season-ribbon);
+  border-radius: 1rem;
+}
+
+.seasonalHeader ~ :global(#content) :where(section):has(h1) {
+  position: relative;
+}
+
+.seasonalHeader ~ :global(#content) :where(section):has(h1)::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  bottom: 0;
+  height: 0.75rem;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12px 50%, #f9dc9e 0 2px, transparent 3px) 0 0 / 2.5rem 100% repeat-x,
+    linear-gradient(90deg, #163b2e, #315a45 48%, #682935);
+  border-top: 1px solid rgb(253 230 173 / 68%);
+}
+
+.seasonalHeader ~ :global(#content) :where(article, figure, a, div)[class~="bg-white"]:is([class~="rounded-2xl"], [class~="rounded-xl"]) {
+  background-color: #fffdf7;
+  background-image: var(--season-ribbon);
+  background-size: 100% 3px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+}
+
+.seasonalHeader ~ :global(#content) :where(section[aria-labelledby*="support"], section[aria-labelledby*="admissions"], section[aria-labelledby*="contact"]) {
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 95% 70%, rgb(133 49 55 / 14%), transparent 23rem);
+}
+
+.seasonalHeader ~ :global(#content) :where(a)[class~="bg-forest"] {
+  background-image: linear-gradient(115deg, #173d31 10%, #244e3e 59%, var(--season-cranberry));
+  box-shadow: inset 0 0 0 1px rgb(245 211 139 / 45%);
+}
+
+.seasonalHeader ~ :global(#content) :where(a)[class~="bg-forest"]:hover {
+  background-image: linear-gradient(115deg, #102c24, #173d31 59%, #602831);
+}
+
+.seasonalHeader ~ :global(#content) :where(a):is([class~="bg-gold"], [class~="bg-[#C8963E]"]) {
+  background-color: #e8bd69;
+  background-image:
+    repeating-linear-gradient(135deg, transparent 0 8px, rgb(255 245 212 / 20%) 8px 10px, transparent 10px 17px);
+}
+
+.seasonalHeader ~ :global(#content) :where(a):is([class~="bg-gold"], [class~="bg-[#C8963E]"]):hover {
+  background-color: #f3d590;
+}
+
+.seasonalHeader ~ :global(#content) :global(.dim-divider) {
+  background-image: linear-gradient(90deg, transparent, #a34d4f 17%, #d8ad5c 50%, #3e674b 83%, transparent);
+}
+
+.seasonalFooter {
+  background-image:
+    radial-gradient(ellipse at 100% 100%, #522b35, transparent 60%),
+    linear-gradient(120deg, #204936, #112f25);
+  border-top: 4px solid transparent;
+  border-image: var(--season-ribbon) 1;
+}
+
+.seasonalFooter > div {
+  background:
+    radial-gradient(circle at 18px 8px, rgb(255 225 161 / 72%) 0 2px, transparent 3px) 0 0 / 48px 16px repeat-x;
+}
+
+/* Photo and video heroes have room for a small hanging ornament cluster. */
+.seasonalHeader ~ :global(#content) :where(section):has(h1):is([class~="bg-forest"], [class~="bg-forestdeep"], [class~="bg-[#181818]"])::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  right: clamp(1.5rem, 7vw, 8rem);
+  z-index: 2;
+  width: 7rem;
+  height: 8rem;
+  opacity: 0.9;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 38% 29%, #fff2be 0 2px, transparent 3px) 18px 62px / 23px 23px no-repeat,
+    radial-gradient(circle, #963e48 0 10px, #e2b66a 10px 11px, transparent 12px) 17px 61px / 25px 25px no-repeat,
+    radial-gradient(circle at 36% 32%, #fff2be 0 2px, transparent 3px) 52px 86px / 35px 35px no-repeat,
+    radial-gradient(circle, #2e6850 0 16px, #e2b66a 16px 17px, transparent 18px) 51px 85px / 37px 37px no-repeat,
+    radial-gradient(circle, #f3cd82 0 7px, transparent 8px) 91px 53px / 18px 18px no-repeat,
+    linear-gradient(#e2b66a, #e2b66a) 29px 0 / 1px 66px no-repeat,
+    linear-gradient(#e2b66a, #e2b66a) 69px 0 / 1px 91px no-repeat,
+    linear-gradient(#e2b66a, #e2b66a) 100px 0 / 1px 57px no-repeat;
+}
+
+@media (max-width: 767px) {
+  .seasonalHeader ~ :global(#content) :where(section):has(h1):is([class~="bg-forest"], [class~="bg-forestdeep"], [class~="bg-[#181818]"])::before {
+    top: auto;
+    right: auto;
+    bottom: 0.5rem;
+    left: 0.75rem;
+    transform: scale(0.54);
+    transform-origin: bottom left;
+    opacity: 0.8;
+  }
+}
+
+.flybyLane {
+  position: absolute;
+  top: clamp(4.1rem, 6vw, 5.5rem);
+  inset-inline: 0;
+  height: 3.75rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flyby {
+  --sleigh-gold: #f5c977;
+  position: absolute;
+  top: 0.6rem;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.22rem;
+  width: max-content;
+  opacity: 0;
+  filter: drop-shadow(0 1px 2px #132b22);
+  animation: christmas-flight 8s linear both;
+}
+
+@keyframes christmas-flight {
+  0% { transform: translate3d(-105%, 0.5rem, 0) rotate(-5deg); opacity: 0; }
+  9% { opacity: 0.9; }
+  48% { transform: translate3d(calc(53vw - 100%), 0, 0) rotate(-3deg); }
+  89% { opacity: 0.9; }
+  100% { transform: translate3d(100vw, -0.55rem, 0) rotate(-5deg); opacity: 0; }
+}
+
+.sleigh {
+  position: relative;
+  width: 2.85rem;
+  height: 1.85rem;
+  background: var(--sleigh-gold);
+  clip-path: polygon(
+    0 43%, 13% 43%, 15% 33%, 24% 29%, 30% 43%, 42% 49%,
+    43% 32%, 49% 25%, 46% 17%, 55% 4%, 65% 0, 70% 14%, 65% 19%,
+    66% 31%, 77% 43%, 87% 50%, 92% 31%, 99% 33%, 96% 56%,
+    84% 75%, 74% 79%, 77% 87%, 92% 85%, 97% 77%, 100% 82%,
+    96% 92%, 85% 99%, 13% 99%, 5% 90%, 7% 83%, 12% 92%, 26% 93%,
+    29% 78%, 18% 75%, 7% 63%
+  );
+}
+
+.sleigh::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(#b4504a 0 20%, transparent 20% 48%, #a14149 48% 76%, transparent 76%);
+}
+
+.reins {
+  align-self: center;
+  width: 0.6rem;
+  border-top: 1px solid var(--sleigh-gold);
+  opacity: 0.75;
+  transform: rotate(-13deg);
+}
+
+.reindeer {
+  width: 1.95rem;
+  height: 1.85rem;
+  background: var(--sleigh-gold);
+  clip-path: polygon(
+    0 54%, 13% 49%, 30% 50%, 46% 46%, 57% 31%, 64% 24%, 63% 15%,
+    55% 13%, 52% 4%, 58% 9%, 64% 9%, 66% 14%, 70% 12%, 70% 2%,
+    75% 0, 75% 13%, 70% 22%, 78% 25%, 84% 35%, 99% 36%, 95% 45%,
+    81% 46%, 74% 43%, 65% 56%, 63% 67%, 71% 76%, 87% 77%, 91% 84%,
+    68% 85%, 56% 77%, 51% 79%, 56% 90%, 73% 94%, 75% 100%, 53% 98%,
+    41% 78%, 26% 75%, 13% 87%, 5% 87%, 9% 80%, 21% 66%, 15% 61%, 7% 60%
+  );
+}
+
+.reindeer:nth-last-child(2) { transform: translateY(-0.16rem); }
+.reindeer:last-child { transform: translateY(-0.32rem); }
+
+@media (max-width: 639px) {
+  .flybyLane {
+    top: 4.05rem;
+    height: 2.7rem;
+  }
+
+  .flyby {
+    top: 0.45rem;
+    gap: 0.13rem;
+  }
+
+  .sleigh { width: 2.1rem; height: 1.3rem; }
+  .reins { width: 0.4rem; }
+  .reindeer { width: 1.4rem; height: 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .flybyLane { display: none; }
+}

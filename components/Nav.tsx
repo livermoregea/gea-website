@@ -1,5 +1,7 @@
 "use client";
 
+import seasonal from "./seasonal-appearance.module.css";
+import { SeasonalTrim, useChristmasTheme } from "./SeasonalAppearance";
 import GEAOneBadge from "@/components/GEAOneBadge";
 
 import { BUILDERS_ENABLED } from "@/lib/site-features";
@@ -22,6 +24,7 @@ const links = [
 ];
 
 export default function Nav() {
+  const festive = useChristmasTheme();
   const [open, setOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -113,11 +116,11 @@ export default function Nav() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-forest/10 bg-paper/95 backdrop-blur">
+    <header className={`sticky top-0 z-40 border-b border-forest/10 bg-paper/95 backdrop-blur ${festive ? seasonal.seasonalHeader : ""}`}>
       <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
-            <WorkspaceLogo />
+            <WorkspaceLogo festive={festive} />
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="truncate font-display text-sm font-medium tracking-wide text-forestdeep sm:text-base">
                 Green Engineering Academy
@@ -245,6 +248,7 @@ export default function Nav() {
           </nav>
         )}
       </div>
+      {festive && <SeasonalTrim garland lights />}
     </header>
   );
 }
