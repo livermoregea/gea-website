@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Applications | Green Engineering Academy",
@@ -8,6 +9,27 @@ export const metadata: Metadata = {
 const applicationUrl = "https://docs.google.com/forms/d/e/1FAIpQLSejCasfKiyDP90d1lYEFPtScS6ZQFBMnVRY5rj_xGAPJrvWhg/viewform";
 const enrollmentBaseUrl = "https://www.livermoreschools.org/departments/educational-services/student-services/enrollment-transfers";
 const resourceLink = "inline-flex min-h-11 items-center font-semibold text-forestdeep underline decoration-gold decoration-2 underline-offset-4 hover:text-forest";
+
+const academyLinks = [
+  {
+    title: "What will I study?",
+    description: "Start with engineering design and 3D modeling, then explore robotics and architecture before building your own senior capstone.",
+    href: "/curriculum",
+    label: "See the four-year curriculum",
+  },
+  {
+    title: "What do students build and share?",
+    description: "GEA students bring engineering into the community, from an index-card boat challenge at Junction STEM Night to an earthquake engineering activity at Stockmens Park.",
+    href: "/community",
+    label: "Explore projects and events",
+  },
+  {
+    title: "How does GEA fit my schedule?",
+    description: "You can still take AP classes and electives like band or world languages. Find answers about scheduling, eligibility, and joining after ninth grade.",
+    href: "/qa",
+    label: "Read the GEA Q&A",
+  },
+];
 
 export default function ApplicationsPage() {
   return (
@@ -63,6 +85,27 @@ export default function ApplicationsPage() {
             <li><a href="mailto:kfletcher@lvjusd.org" className={resourceLink}>Mrs. Fletcher</a></li>
             <li><a href="mailto:dmorallos@lvjusd.org" className={resourceLink}>Mrs. Morallos</a></li>
           </ul>
+        </section>
+
+        <section aria-labelledby="explore-gea-heading" className="pt-4 sm:pt-6">
+          <h2 id="explore-gea-heading" className="font-display text-3xl text-forestdeep">Get to know GEA</h2>
+          <p className="mt-3 max-w-3xl leading-relaxed">
+            GEA is a four-year program at Livermore High School. You’ll take core academy classes with the same group of students and tackle hands-on projects in design, engineering, and sustainability.
+          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {academyLinks.map(({ title, description, href, label }) => (
+              <article key={href} className="flex flex-col rounded-xl bg-white p-5 ring-1 ring-forest/15">
+                <h3 className="font-display text-xl font-medium text-forestdeep">{title}</h3>
+                <p className="mt-2 flex-1 leading-relaxed">{description}</p>
+                <Link
+                  href={href}
+                  className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full border border-forest/30 px-4 py-2 text-center text-sm font-semibold text-forestdeep transition hover:border-forest hover:bg-forest/5 focus-visible:outline-forest"
+                >
+                  {label}
+                </Link>
+              </article>
+            ))}
+          </div>
         </section>
       </div>
     </>
