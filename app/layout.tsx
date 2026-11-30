@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { ChristmasEffects } from "@/components/SeasonalAppearance";
+import { HolidayThemeProvider } from "@/components/HolidayThemePreference";
 import Nav from "@/components/Nav";
 import { WorkspaceActivityProvider } from "@/components/WorkspaceActivityProvider";
 import Footer from "@/components/Footer";
@@ -62,13 +63,15 @@ export default async function RootLayout({
           Skip to content
         </a>
         <WorkspaceActivityProvider>
-        <Nav />
-        <SiteAnnouncements initialAnnouncements={initialAnnouncements} />
-        <ChristmasEffects />
-        <main id="content" tabIndex={-1} className="min-w-0 flex-1">
-          {children}
-        </main>
-        <RouteFooter><Footer /></RouteFooter>
+          <HolidayThemeProvider>
+            <Nav />
+            <SiteAnnouncements initialAnnouncements={initialAnnouncements} />
+            <ChristmasEffects />
+            <main id="content" tabIndex={-1} className="min-w-0 flex-1">
+              {children}
+            </main>
+            <RouteFooter><Footer /></RouteFooter>
+          </HolidayThemeProvider>
         </WorkspaceActivityProvider>
         <Analytics />
         <SpeedInsights />

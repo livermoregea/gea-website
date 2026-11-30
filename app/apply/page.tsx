@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ApplicationHolidayGreeting } from "@/components/HolidayThemePreference";
 import HeroVideo from "@/components/HeroVideo";
 
 export const metadata: Metadata = {
@@ -43,9 +44,7 @@ export default function ApplicationsPage() {
         />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0a1b16]/65 md:bg-[linear-gradient(90deg,rgba(10,27,22,0.86),rgba(10,27,22,0.68)_57%,rgba(10,27,22,0.28))]" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
-          <p className="mb-4 w-fit rounded-full border border-[#d8ad5c] bg-[#732f36] px-4 py-2 text-sm font-semibold text-[#fff2d1]">
-            Merry Christmas from GEA
-          </p>
+          <ApplicationHolidayGreeting />
           <h1 className="font-display text-4xl font-bold sm:text-5xl">GEA Applications</h1>
           <p className="mt-4 max-w-xl text-lg">
             Thank you for your interest in the Green Engineering Academy!

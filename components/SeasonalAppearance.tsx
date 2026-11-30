@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
+import { useHolidayTheme } from "./HolidayThemePreference";
 import ChristmasFlyby from "./ChristmasFlyby";
 import styles from "./seasonal-appearance.module.css";
 
@@ -10,14 +11,8 @@ import styles from "./seasonal-appearance.module.css";
 const standardLogo = "/images/gea-workspace-logo.png";
 const christmasLogo = "/images/branding/gea-christmas-navbar.webp";
 
-const publicRoutes = new Set([
-  "/", "/apply", "/curriculum", "/community", "/leadership", "/qa", "/contact",
-  "/students/resources", "/privacy", "/macncheese", "/ssp", "/volunteer",
-]);
-
 export function useChristmasTheme() {
-  const pathname = usePathname();
-  return publicRoutes.has(pathname) || /^\/community\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pathname);
+  return useHolidayTheme().enabled;
 }
 
 export function ChristmasEffects() {

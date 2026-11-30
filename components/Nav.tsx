@@ -1,5 +1,6 @@
 "use client";
 
+import { HolidayThemeSwitch } from "@/components/HolidayThemePreference";
 import seasonal from "./seasonal-appearance.module.css";
 import { SeasonalTrim, useChristmasTheme } from "./SeasonalAppearance";
 import GEAOneBadge from "@/components/GEAOneBadge";
@@ -247,6 +248,11 @@ export default function Nav() {
             )}
           </nav>
         )}
+      </div>
+      <div className="border-t border-forest/10">
+        <div className="mx-auto flex max-w-6xl justify-end px-4 sm:px-6">
+          <HolidayThemeSwitch />
+        </div>
       </div>
       {festive && <SeasonalTrim garland lights />}
     </header>
