@@ -172,7 +172,7 @@ export default function HomePage() {
             <h2 id="admissions-heading" className="font-display text-xl text-forestdeep sm:text-2xl">Interested in GEA?</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-graphite/80">Apply to the Green Engineering Academy and find transfer and enrollment information.</p>
           </div>
-          <Link href="/applications" className="inline-flex min-h-11 w-fit shrink-0 items-center justify-center rounded-full bg-forest px-5 py-3 text-sm font-medium text-paper transition hover:bg-forestdeep focus-visible:outline-forest">GEA Applications</Link>
+          <Link href="/apply" className="inline-flex min-h-11 w-fit shrink-0 items-center justify-center rounded-full bg-forest px-5 py-3 text-sm font-medium text-paper transition hover:bg-forestdeep focus-visible:outline-forest">GEA Applications</Link>
         </div>
       </section>
     </div>

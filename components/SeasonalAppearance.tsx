@@ -11,7 +11,7 @@ const standardLogo = "/images/gea-workspace-logo.png";
 const christmasLogo = "/images/branding/gea-christmas-navbar.webp";
 
 const publicRoutes = new Set([
-  "/", "/applications", "/curriculum", "/community", "/leadership", "/qa", "/contact",
+  "/", "/apply", "/curriculum", "/community", "/leadership", "/qa", "/contact",
   "/students/resources", "/privacy", "/macncheese", "/ssp", "/volunteer",
 ]);
 
