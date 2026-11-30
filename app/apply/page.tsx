@@ -90,9 +90,15 @@ export default function ApplicationsPage() {
         <section aria-labelledby="questions-heading" className="rounded-xl bg-white p-6 ring-1 ring-forest/15">
           <h2 id="questions-heading" className="font-display text-2xl text-forestdeep">Questions?</h2>
           <p className="mt-3 leading-relaxed">Email a GEA coordinator and engineering teacher.</p>
-          <ul className="mt-2 flex flex-wrap gap-x-8">
-            <li><a href="mailto:kfletcher@lvjusd.org" className={resourceLink}>Mrs. Fletcher</a></li>
-            <li><a href="mailto:dmorallos@lvjusd.org" className={resourceLink}>Mrs. Morallos</a></li>
+          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
+            <li>
+              <p className="font-medium text-forestdeep">Mrs. Fletcher</p>
+              <a href="mailto:kfletcher@lvjusd.org" className={resourceLink}>kfletcher@lvjusd.org</a>
+            </li>
+            <li>
+              <p className="font-medium text-forestdeep">Mrs. Morallos</p>
+              <a href="mailto:dmorallos@lvjusd.org" className={resourceLink}>dmorallos@lvjusd.org</a>
+            </li>
           </ul>
         </section>
 
