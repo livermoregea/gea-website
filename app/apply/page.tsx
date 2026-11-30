@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import HeroVideo from "@/components/HeroVideo";
 
 export const metadata: Metadata = {
   title: "Applications | Green Engineering Academy",
@@ -34,8 +35,14 @@ const academyLinks = [
 export default function ApplicationsPage() {
   return (
     <>
-      <section className="bg-forestdeep py-12 text-paper sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 pb-5 sm:px-6">
+      <section className="relative isolate overflow-hidden bg-forestdeep pb-24 pt-14 text-paper sm:pb-28 sm:pt-20">
+        <HeroVideo
+          src="/videos/gea-apply-background.mp4"
+          poster="/images/gea-apply-background.jpg"
+          preload="none"
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0a1b16]/65 md:bg-[linear-gradient(90deg,rgba(10,27,22,0.86),rgba(10,27,22,0.68)_57%,rgba(10,27,22,0.28))]" />
+        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
           <h1 className="font-display text-4xl font-bold sm:text-5xl">GEA Applications</h1>
           <p className="mt-4 max-w-xl text-lg">
             Thank you for your interest in the Green Engineering Academy!

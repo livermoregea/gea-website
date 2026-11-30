@@ -7,3 +7,4 @@ tsconfig.tsbuildinfo
 
 # Keep the original header footage local; publish the compressed MP4 instead.
 public/images/ssp/headervideo/*.mov
+public/videos/GEA Website BG Video.mov
