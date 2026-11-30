@@ -38,11 +38,14 @@ export default function ApplicationsPage() {
       <section className="relative isolate overflow-hidden bg-forestdeep pb-24 pt-14 text-paper sm:pb-28 sm:pt-20">
         <HeroVideo
           src="/videos/gea-apply-background.mp4"
-          poster="/images/gea-apply-background.jpg"
+          poster="/images/applications-bg.jpg"
           preload="none"
         />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0a1b16]/65 md:bg-[linear-gradient(90deg,rgba(10,27,22,0.86),rgba(10,27,22,0.68)_57%,rgba(10,27,22,0.28))]" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
+          <p className="mb-4 w-fit rounded-full border border-[#d8ad5c] bg-[#732f36] px-4 py-2 text-sm font-semibold text-[#fff2d1]">
+            Merry Christmas from GEA
+          </p>
           <h1 className="font-display text-4xl font-bold sm:text-5xl">GEA Applications</h1>
           <p className="mt-4 max-w-xl text-lg">
             Thank you for your interest in the Green Engineering Academy!
