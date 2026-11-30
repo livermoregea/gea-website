@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { HolidayThemeSwitch } from "./HolidayThemePreference";
 
 export default function RouteFooter({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -9,5 +10,11 @@ export default function RouteFooter({ children }: { children: ReactNode }) {
     route => pathname === route || pathname?.startsWith(`${route}/`),
   );
 
-  return isWorkspace ? null : children;
+  if (!isWorkspace) return children;
+
+  return (
+    <footer className="bg-forest px-4 py-1 sm:px-6">
+      <HolidayThemeSwitch />
+    </footer>
+  );
 }

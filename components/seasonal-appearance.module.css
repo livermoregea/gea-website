@@ -14,8 +14,8 @@
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
-  background: #fffdf4;
-  box-shadow: 0 0 2px 1px rgb(25 61 47 / 35%);
+  background: #f8fcff;
+  box-shadow: 0 0 2px 1px rgb(40 65 74 / 30%);
   opacity: var(--alpha);
   animation: fall var(--duration) var(--delay) linear infinite;
 }
@@ -40,7 +40,7 @@
 }
 
 .trim[data-garland="true"] {
-  background: repeating-linear-gradient(68deg, #1a4534 0 5px, #254e39 5px 8px, #316047 8px 10px, #254e39 10px 13px);
+  background: #28483a;
   border-radius: 0 0 45% 45% / 0 0 50% 50%;
 }
 
@@ -48,8 +48,8 @@
   position: absolute;
   inset: 0;
   content: "";
-  background-image: radial-gradient(circle at 10px 5px, #fff4c2 0 2px, #e8b85e 3px, transparent 6px),
-    radial-gradient(circle at 32px 7px, #b83f37 0 2px, #7d2e28 3px, transparent 4px);
+  background-image: radial-gradient(circle at 10px 5px, #ffe4a0 0 2px, rgb(227 170 74 / 45%) 3px, transparent 6px),
+    radial-gradient(circle at 32px 7px, #c95c55 0 1px, rgb(185 63 61 / 52%) 2px, transparent 4px);
   background-size: 45px 12px;
 }
 
@@ -68,7 +68,7 @@
   border-radius: 0.5rem;
   padding: 0.5rem 1rem;
   background: #173b2e;
-  color: #fff2d1;
+  color: #fff4d7;
   text-align: center;
   font-size: 0.875rem;
 }
@@ -103,103 +103,19 @@
 }
 
 .seasonalHeader {
-  border-bottom-color: #a23730;
-}
-
-/* Apply each treatment by content role within the public page shell. */
-.seasonalHeader ~ :global(#content),
-.seasonalFooter {
-  --season-evergreen: #123b2d;
-  --season-cranberry: #732f36;
-  --season-gold: #d8ad5c;
-  --season-ribbon: linear-gradient(90deg, #295541, #d8ad5c 49%, #893e42);
+  border-bottom-color: #315548;
 }
 
 .seasonalHeader ~ :global(#content) {
-  background:
-    radial-gradient(ellipse at 0 20rem, rgb(216 173 92 / 17%), transparent 29rem),
-    radial-gradient(ellipse at 100% 45%, rgb(18 59 45 / 9%), transparent 33rem),
-    #faf6ec;
-}
-
-.seasonalHeader ~ :global(#content) :where(h1)::after,
-.seasonalHeader ~ :global(#content) :where(h2[id])::after {
-  content: "";
-  display: block;
-  width: 3.75rem;
-  height: 0.25rem;
-  margin-top: 0.55rem;
-  background:
-    linear-gradient(90deg, transparent 44%, var(--season-gold) 44% 56%, transparent 56%),
-    var(--season-ribbon);
-  border-radius: 1rem;
-}
-
-.seasonalHeader ~ :global(#content) :where(section):has(h1) {
-  position: relative;
-}
-
-.seasonalHeader ~ :global(#content) :where(section):has(h1)::after {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset-inline: 0;
-  bottom: 0;
-  height: 0.75rem;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 12px 50%, #f9dc9e 0 2px, transparent 3px) 0 0 / 2.5rem 100% repeat-x,
-    linear-gradient(90deg, #163b2e, #315a45 48%, #682935);
-  border-top: 1px solid rgb(253 230 173 / 68%);
-}
-
-.seasonalHeader ~ :global(#content) :where(article, figure, a, div)[class~="bg-white"]:is([class~="rounded-2xl"], [class~="rounded-xl"]) {
-  background-color: #fffdf7;
-  background-image: var(--season-ribbon);
-  background-size: 100% 3px;
-  background-position: left bottom;
-  background-repeat: no-repeat;
-}
-
-.seasonalHeader ~ :global(#content) :where(section[aria-labelledby*="support"], section[aria-labelledby*="admissions"], section[aria-labelledby*="contact"]) {
-  border-radius: 1rem;
-  background: radial-gradient(ellipse at 95% 70%, rgb(133 49 55 / 14%), transparent 23rem);
-}
-
-.seasonalHeader ~ :global(#content) :where(a)[class~="bg-forest"] {
-  background-image: linear-gradient(115deg, #173d31 10%, #244e3e 59%, var(--season-cranberry));
-  box-shadow: inset 0 0 0 1px rgb(245 211 139 / 45%);
-}
-
-.seasonalHeader ~ :global(#content) :where(a)[class~="bg-forest"]:hover {
-  background-image: linear-gradient(115deg, #102c24, #173d31 59%, #602831);
-}
-
-.seasonalHeader ~ :global(#content) :where(a):is([class~="bg-gold"], [class~="bg-[#C8963E]"]) {
-  background-color: #e8bd69;
-  background-image:
-    repeating-linear-gradient(135deg, transparent 0 8px, rgb(255 245 212 / 20%) 8px 10px, transparent 10px 17px);
-}
-
-.seasonalHeader ~ :global(#content) :where(a):is([class~="bg-gold"], [class~="bg-[#C8963E]"]):hover {
-  background-color: #f3d590;
-}
-
-.seasonalHeader ~ :global(#content) :global(.dim-divider) {
-  background-image: linear-gradient(90deg, transparent, #a34d4f 17%, #d8ad5c 50%, #3e674b 83%, transparent);
+  background-color: #fbf9f3;
 }
 
 .seasonalFooter {
-  background-image:
-    radial-gradient(ellipse at 100% 100%, #522b35, transparent 60%),
-    linear-gradient(120deg, #204936, #112f25);
-  border-top: 4px solid transparent;
-  border-image: var(--season-ribbon) 1;
+  border-top-color: #a68a53;
 }
 
 .seasonalFooter > div {
-  background:
-    radial-gradient(circle at 18px 8px, rgb(255 225 161 / 72%) 0 2px, transparent 3px) 0 0 / 48px 16px repeat-x;
+  background: radial-gradient(circle at 18px 7px, rgb(248 218 151 / 58%) 0 1px, transparent 2px) 0 0 / 48px 14px repeat-x;
 }
 
 /* Photo and video heroes have room for a small hanging ornament cluster. */
@@ -214,14 +130,14 @@
   opacity: 0.9;
   pointer-events: none;
   background:
-    radial-gradient(circle at 38% 29%, #fff2be 0 2px, transparent 3px) 18px 62px / 23px 23px no-repeat,
-    radial-gradient(circle, #963e48 0 10px, #e2b66a 10px 11px, transparent 12px) 17px 61px / 25px 25px no-repeat,
-    radial-gradient(circle at 36% 32%, #fff2be 0 2px, transparent 3px) 52px 86px / 35px 35px no-repeat,
-    radial-gradient(circle, #2e6850 0 16px, #e2b66a 16px 17px, transparent 18px) 51px 85px / 37px 37px no-repeat,
-    radial-gradient(circle, #f3cd82 0 7px, transparent 8px) 91px 53px / 18px 18px no-repeat,
-    linear-gradient(#e2b66a, #e2b66a) 29px 0 / 1px 66px no-repeat,
-    linear-gradient(#e2b66a, #e2b66a) 69px 0 / 1px 91px no-repeat,
-    linear-gradient(#e2b66a, #e2b66a) 100px 0 / 1px 57px no-repeat;
+    radial-gradient(circle at 38% 29%, #fff0c0 0 2px, transparent 3px) 18px 62px / 23px 23px no-repeat,
+    radial-gradient(circle, #a34647 0 10px, #dfb668 10px 11px, transparent 12px) 17px 61px / 25px 25px no-repeat,
+    radial-gradient(circle at 36% 32%, #fff0c0 0 2px, transparent 3px) 52px 86px / 35px 35px no-repeat,
+    radial-gradient(circle, #32684d 0 16px, #dfb668 16px 17px, transparent 18px) 51px 85px / 37px 37px no-repeat,
+    radial-gradient(circle, #efc777 0 7px, transparent 8px) 91px 53px / 18px 18px no-repeat,
+    linear-gradient(#dfb668, #dfb668) 29px 0 / 1px 66px no-repeat,
+    linear-gradient(#dfb668, #dfb668) 69px 0 / 1px 91px no-repeat,
+    linear-gradient(#dfb668, #dfb668) 100px 0 / 1px 57px no-repeat;
 }
 
 @media (max-width: 767px) {

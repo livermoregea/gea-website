@@ -60,11 +60,11 @@ export function HolidayThemeSwitch() {
       aria-checked={enabled}
       disabled={!ready}
       onClick={() => setEnabled(!enabled)}
-      className="group inline-flex min-h-11 items-center gap-2 rounded px-2 text-sm font-semibold text-forestdeep hover:bg-forest/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forestdeep"
+      className="group inline-flex min-h-11 items-center gap-2 rounded px-2 text-sm font-semibold text-paper hover:bg-paper/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
     >
       Holiday theme
-      <span aria-hidden="true" className="relative h-5 w-9 rounded-full border border-forestdeep bg-white group-aria-checked:bg-forestdeep">
-        <span className="absolute left-0.5 top-0.5 h-3.5 w-3.5 rounded-full bg-forestdeep group-aria-checked:translate-x-4 group-aria-checked:bg-white" />
+      <span aria-hidden="true" className="relative h-5 w-9 rounded-full border border-paper/75 bg-transparent group-aria-checked:bg-paper">
+        <span className="absolute left-0.5 top-0.5 h-3.5 w-3.5 rounded-full bg-paper group-aria-checked:translate-x-4 group-aria-checked:bg-forestdeep" />
       </span>
     </button>
   );
@@ -75,7 +75,7 @@ export function ApplicationHolidayGreeting() {
   if (!enabled) return null;
 
   return (
-    <p className="mb-4 w-fit rounded-full border border-[#d8ad5c] bg-[#732f36] px-4 py-2 text-sm font-semibold text-[#fff2d1]">
+    <p className="mb-4 w-fit rounded-full border border-[#dfb668]/70 bg-[#173b2e] px-4 py-2 text-sm font-semibold text-[#fff4d7]">
       Happy holidays
     </p>
   );

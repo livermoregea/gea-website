@@ -1,5 +1,6 @@
 "use client";
 
+import { HolidayThemeSwitch } from "./HolidayThemePreference";
 import seasonal from "./seasonal-appearance.module.css";
 import { useChristmasTheme } from "./SeasonalAppearance";
 import { GEA_DONATION_URL } from "@/lib/donations";
@@ -30,6 +31,9 @@ export default function Footer() {
             <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-paper/85">
               GEA: livermoregea.org
             </p>
+            <div className="-ml-2 mt-2 w-fit">
+              <HolidayThemeSwitch />
+            </div>
           </div>
 
           <div className="space-y-5">
