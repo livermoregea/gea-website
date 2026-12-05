@@ -9,6 +9,7 @@ const pacificMonth = new Intl.DateTimeFormat("en-US", {
 });
 const regularLogo = join(process.cwd(), "public/images/gea-logo-regular.png");
 const holidayLogo = join(process.cwd(), "public/images/gea-logo-holiday.png");
+const cacheControl = "public, max-age=3600, s-maxage=3600, must-revalidate";
 
 export async function GET() {
   const month = Number(pacificMonth.format(new Date()));
@@ -17,7 +18,9 @@ export async function GET() {
   return new Response(new Uint8Array(image), {
     headers: {
       "Content-Type": "image/png",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600, must-revalidate",
+      "Cache-Control": cacheControl,
+      // Keep Vercel from consuming s-maxage in the public Cache-Control header.
+      "Vercel-CDN-Cache-Control": cacheControl,
     },
   });
 }
