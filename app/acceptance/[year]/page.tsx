@@ -63,10 +63,6 @@ export default async function AcceptancePage({ params }: Props) {
         <HeroVideo {...applicationHero} deferOnMobile controlClassName={styles.videoControl} />
         <div className={styles.heroShade} aria-hidden="true" />
         <div className={`${styles.wrap} ${styles.heroInner}`}>
-          <div className={styles.brand}>
-            <Image src="/images/gea-logo-regular.png" width={60} height={60} alt="" priority />
-            <span>Green Engineering Academy<small>Livermore High School</small></span>
-          </div>
           <header className={styles.heroCopy}>
             <p className={styles.eyebrow}>Your next chapter starts here</p>
             <h1 id="acceptance-heading">Congratulations!</h1>

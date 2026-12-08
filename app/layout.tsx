@@ -87,8 +87,8 @@ export default async function RootLayout({
         </a>
         <WorkspaceActivityProvider>
           <HolidayThemeProvider>
+            <Nav />
             <AcceptanceSiteChrome>
-              <Nav />
               <SiteAnnouncements initialAnnouncements={initialAnnouncements} />
               <ChristmasEffects />
             </AcceptanceSiteChrome>

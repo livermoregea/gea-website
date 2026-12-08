@@ -5,6 +5,7 @@ import { SeasonalTrim, useChristmasTheme } from "./SeasonalAppearance";
 import GEAOneBadge from "@/components/GEAOneBadge";
 
 import { BUILDERS_ENABLED } from "@/lib/site-features";
+import { isAcceptancePath } from "@/lib/acceptance-path";
 import WorkspaceLogo from "@/components/WorkspaceLogo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -32,6 +33,7 @@ export default function Nav() {
   const [accountReady, setAccountReady] = useState(false);
   const [isSignedIn, setIsSignedIn] = useState(false);
   const pathname = usePathname();
+  const showSeasonalTrim = festive && !isAcceptancePath(pathname);
   const router = useRouter();
   const accountRef = useRef<HTMLDivElement>(null);
   const accountButtonRef = useRef<HTMLButtonElement>(null);
@@ -116,7 +118,7 @@ export default function Nav() {
   }
 
   return (
-    <header className={`sticky top-0 z-40 border-b border-forest/10 bg-paper/95 backdrop-blur ${festive ? seasonal.seasonalHeader : ""}`}>
+    <header className={`sticky top-0 z-40 border-b border-forest/10 bg-paper/95 backdrop-blur ${showSeasonalTrim ? seasonal.seasonalHeader : ""}`}>
       <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
@@ -248,7 +250,7 @@ export default function Nav() {
           </nav>
         )}
       </div>
-      {festive && <SeasonalTrim garland lights />}
+      {showSeasonalTrim && <SeasonalTrim garland lights />}
     </header>
   );
 }
