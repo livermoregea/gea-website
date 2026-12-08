@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplicationHolidayGreeting } from "@/components/HolidayThemePreference";
 import HeroVideo from "@/components/HeroVideo";
+import { applicationHero } from "@/lib/application-hero";
 
 export const metadata: Metadata = {
   title: "Applications | Green Engineering Academy",
@@ -37,11 +38,7 @@ export default function ApplicationsPage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-forestdeep pb-24 pt-14 text-paper sm:pb-28 sm:pt-20">
-        <HeroVideo
-          src="/videos/gea-apply-background.mp4"
-          poster="/images/applications-bg.jpg"
-          preload="none"
-        />
+        <HeroVideo {...applicationHero} />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0a1b16]/65 md:bg-[linear-gradient(90deg,rgba(10,27,22,0.86),rgba(10,27,22,0.68)_57%,rgba(10,27,22,0.28))]" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
           <ApplicationHolidayGreeting />

@@ -1,0 +1,296 @@
+.page {
+  --green: #184a01;
+  --gold: #ffaf00;
+  --ivory: #fbf8ef;
+  --ink: #182416;
+  --muted: #485344;
+  --rule: #cdd2c3;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  color-scheme: light;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.wrap {
+  width: min(1200px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: min(49rem, 100svh);
+  background: #102708;
+  color: white;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(91deg, rgb(10 27 6 / 95%) 0%, rgb(10 27 6 / 82%) 36%, rgb(10 27 6 / 63%) 70%, rgb(10 27 6 / 43%) 100%);
+}
+
+.heroInner {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  row-gap: clamp(2.5rem, 6svh, 5rem);
+  padding-block: 1.55rem 1.8rem;
+}
+
+.brand {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  align-self: start;
+  width: fit-content;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.brand small {
+  display: block;
+  color: #e1e5d8;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.heroCopy {
+  background: transparent;
+  align-self: center;
+}
+
+.eyebrow,
+.heroClass,
+.motto {
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.heroCopy .eyebrow { color: white; }
+
+.heroCopy h1 {
+  margin-block: 0.8rem 0.2rem;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8.7vw, 7.55rem);
+  font-weight: 700;
+  letter-spacing: -0.078em;
+  line-height: 0.99;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+}
+
+.heroWelcome {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 6.25vw, 5.25rem);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 1.1;
+}
+
+.heroClass {
+  width: fit-content;
+  margin-top: clamp(1.35rem, 4vw, 2.4rem);
+  padding-top: 0.65rem;
+  border-top: 2px solid var(--gold);
+  color: var(--gold);
+  font-size: clamp(0.95rem, 2.6vw, 1.3rem);
+}
+
+.heroMessage {
+  max-width: 34ch;
+  margin-top: 0.85rem;
+  color: #f7f9f1;
+  font-size: clamp(1rem, 1.9vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  justify-self: start;
+  min-height: 44px;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.scroll span { color: var(--gold); font-size: 1.25rem; }
+.scroll:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+
+.videoControl {
+  position: absolute;
+  z-index: 2;
+  bottom: 1.8rem;
+  right: var(--gutter);
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #b7c1ae;
+  border-radius: 2px;
+  background: #102708;
+  color: white;
+  font-size: 0.8rem;
+}
+
+.videoControl:hover { background: var(--green); }
+
+.story { padding-block: clamp(2.75rem, 7vw, 6.25rem); }
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  column-gap: clamp(2rem, 8vw, 8rem);
+  row-gap: 1rem;
+  align-items: start;
+}
+
+.split + .split,
+.opportunities {
+  margin-top: clamp(2.6rem, 6vw, 5.35rem);
+  padding-top: clamp(2.6rem, 6vw, 5.35rem);
+  border-top: 1px solid var(--rule);
+}
+
+.page h2 {
+  max-width: 21ch;
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.062em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.page h3 {
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.copy,
+.opportunityGrid p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.copy { display: grid; gap: 1rem; }
+.copy h3 + p, .opportunityGrid h3 + p { margin-top: 0.45rem; }
+
+.split .eyebrow {
+  margin-bottom: 0.65rem;
+  color: var(--green);
+}
+
+.opportunityGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1rem, 4vw, 3.5rem);
+  margin-top: 1.65rem;
+}
+
+.opportunityGrid li {
+  padding-block: 1.1rem 1.35rem;
+  border-top: 2px solid var(--green);
+}
+
+.classroom {
+  padding-block: clamp(2.75rem, 6vw, 5.4rem);
+  background: #e9eee1;
+}
+
+.classroom figure { margin-top: clamp(1.25rem, 4vw, 2.5rem); }
+.classroom img { width: 100%; height: auto; }
+
+.classroom figcaption {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.event {
+  padding: 1rem 1.15rem;
+  border-left: 4px solid var(--gold);
+  background: #efeddf;
+}
+
+.event p + p { margin-top: 0.6rem; }
+
+.schoolList {
+  margin-top: 0.45rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.courses { margin-top: 0.75rem; }
+
+.courses > div {
+  display: grid;
+  grid-template-columns: minmax(6.75rem, 1fr) 3fr;
+  gap: 0.75rem 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.courses dt { color: var(--green); font-weight: 700; }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #876107;
+  text-underline-offset: 0.24em;
+}
+
+.link:hover { text-decoration-thickness: 2px; }
+.resourceList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+
+.closing {
+  padding-block: clamp(2.8rem, 7vw, 5rem);
+  background: var(--green);
+  color: white;
+  text-align: center;
+}
+
+.closing img, .closing h2 { margin-inline: auto; }
+.closing h2 { margin-block: 1rem; color: var(--gold); }
+.closing .motto { margin-top: 1.65rem; color: var(--gold); }
+
+@media (max-width: 767px) {
+  .heroShade { background: linear-gradient(180deg, rgb(10 27 6 / 84%), rgb(10 27 6 / 76%) 40%, rgb(10 27 6 / 88%)); }
+  .split { grid-template-columns: 1fr; }
+  .opportunityGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 440px) {
+  .hero { min-height: min(40rem, 100svh); }
+  .heroInner { padding-block: 1.25rem 1.35rem; }
+  .brand img { width: 49px; height: 49px; }
+  .videoControl { bottom: 1.35rem; }
+  .scroll, .videoControl { font-size: 0.72rem; }
+  .opportunityGrid { column-gap: 1rem; }
+  .courses > div { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+
+@media (max-width: 360px) {
+  .scroll { gap: 0.35rem; }
+  .videoControl { padding-inline: 0.55rem; }
+  .opportunityGrid, .resourceList { grid-template-columns: 1fr; }
+}

@@ -1,9 +1,31 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { BUILDERS_ENABLED } from "@/lib/site-features";
+import { getActiveGraduationYear } from "@/lib/acceptance-cohorts";
+import { isAcceptancePath } from "@/lib/acceptance-path";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
 
 export async function middleware(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  if (isAcceptancePath(pathname)) {
+    const headers = { "X-Robots-Tag": "noindex, nofollow" };
+    const year = pathname.match(/\d{4}/)?.[0];
+    const destination = request.nextUrl.clone();
+    if (!year) {
+      destination.pathname = `/acceptance${getActiveGraduationYear()}`;
+      return NextResponse.redirect(destination, {
+        status: 307,
+        headers: { ...headers, "Cache-Control": "no-store" },
+      });
+    }
+
+    if (pathname.startsWith("/acceptance/")) {
+      destination.pathname = `/acceptance${year}`;
+      return NextResponse.redirect(destination, { status: 308, headers });
+    }
+    return NextResponse.next({ headers });
+  }
+
   // Supabase may send OAuth failures to its Site URL instead of redirect_to.
   if (request.nextUrl.pathname === '/' && request.nextUrl.searchParams.get('error_code') === 'identity_already_exists') {
     const callback = new URL('/auth/callback', request.url);
