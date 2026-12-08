@@ -143,6 +143,7 @@ export default async function AcceptancePage({ params }: Props) {
                 <p>The GEA team plans to visit these schools to introduce the academy and answer questions about life in GEA.</p>
                 <ul className={styles.schoolList}>
                   {outreachSchools.map(school => <li key={school}>{school}</li>)}
+                  <li>and more!</li>
                 </ul>
               </div>
             ) : !expo && (

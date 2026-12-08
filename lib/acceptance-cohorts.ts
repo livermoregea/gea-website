@@ -46,7 +46,12 @@ const cohorts: Readonly<Partial<Record<number, CohortDetails>>> = {
       endsAt: "2027-01-13T19:00:00-08:00",
       location: "Livermore High School",
     },
-    outreachSchools: ["Junction Avenue", "East Avenue Middle School", "Christensen Middle School"],
+    outreachSchools: [
+      "Junction Avenue",
+      "East Avenue Middle School",
+      "Christensen Middle School",
+      "Mendenhall Middle School",
+    ],
     registration: {
       fourYearPlan: "https://docs.google.com/document/d/15KGX4F2v5vMyK9SIpVjt-EVDJnzYq9SSbJ2IqOlsdjU/edit?usp=sharing",
     },

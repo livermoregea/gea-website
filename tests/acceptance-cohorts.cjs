@@ -16,7 +16,12 @@ test("the current cohort has its confirmed expo and no invented registration dat
   assert.equal(cohort.expo.title, "LHS Expo Night");
   assert.equal(cohort.expo.dateLabel, "Wednesday, January 13, 2027");
   assert.match(cohort.expo.timeLabel, /6:00.*7:00.*PM/);
-  assert.equal(cohort.outreachSchools.length, 3);
+  assert.deepEqual(cohort.outreachSchools, [
+    "Junction Avenue",
+    "East Avenue Middle School",
+    "Christensen Middle School",
+    "Mendenhall Middle School",
+  ]);
   assert.equal(cohort.registration.dates, undefined);
 });
 
