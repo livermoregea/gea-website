@@ -120,7 +120,7 @@ export default function Nav() {
       <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
-            <WorkspaceLogo festive={festive} />
+            <WorkspaceLogo />
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="truncate font-display text-sm font-medium tracking-wide text-forestdeep sm:text-base">
                 Green Engineering Academy

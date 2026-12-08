@@ -1,15 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useHolidayTheme } from "./HolidayThemePreference";
 import ChristmasFlyby from "./ChristmasFlyby";
 import styles from "./seasonal-appearance.module.css";
-
-
-const standardLogo = "/images/gea-workspace-logo.png";
-const christmasLogo = "/images/branding/gea-christmas-navbar.webp";
 
 export function useChristmasTheme() {
   return useHolidayTheme().enabled;
@@ -27,21 +22,6 @@ export function ChristmasEffects() {
     </div>}
     <Snowfall />
   </>;
-}
-
-export function SeasonalLogo({ festive, size = 40, className = "h-full w-full object-contain" }: {
-  festive: boolean; size?: number; className?: string;
-}) {
-  const [failed, setFailed] = useState(false);
-  return <Image
-    src={festive && !failed ? christmasLogo : standardLogo}
-    alt=""
-    width={size}
-    height={size}
-    unoptimized
-    className={className}
-    onError={() => { if (festive) setFailed(true); }}
-  />;
 }
 
 export function SeasonalTrim({ garland, lights }: { garland: boolean; lights: boolean }) {

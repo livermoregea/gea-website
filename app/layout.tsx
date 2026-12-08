@@ -27,10 +27,32 @@ const mono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
+const title = "GEA Official Website";
+const description =
+  "The Green Engineering Academy (GEA) at Livermore High School prepares students for careers in engineering, sustainability, and STEM through hands-on projects, industry mentorship, and a four-year cohort pathway.";
+const sharingLogo = {
+  url: "/images/gea-logo-regular.png",
+  width: 240,
+  height: 240,
+  alt: "Green Engineering Academy logo",
+};
+
 export const metadata: Metadata = {
-  title: "GEA Official Website",
-  description:
-    "The Green Engineering Academy (GEA) at Livermore High School prepares students for careers in engineering, sustainability, and STEM through hands-on projects, industry mentorship, and a four-year cohort pathway.",
+  metadataBase: new URL("https://www.livermoregea.org"),
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    title,
+    description,
+    images: [sharingLogo],
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+    images: [sharingLogo],
+  },
 };
 
 export const viewport = {

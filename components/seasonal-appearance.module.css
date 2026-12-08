@@ -81,27 +81,6 @@
   .snow { display: none; }
 }
 
-.seasonalLogoSlot {
-  width: 2.875rem;
-}
-
-.seasonalNavbarLogo {
-  width: 2.875rem;
-  height: 2.875rem;
-  translate: 0 -2px;
-  max-width: none;
-  flex: none;
-  object-fit: contain;
-}
-
-@media (min-width: 640px) {
-  .seasonalLogoSlot { width: 3.375rem; }
-  .seasonalNavbarLogo {
-    width: 3.375rem;
-    height: 3.375rem;
-  }
-}
-
 .seasonalHeader {
   border-bottom-color: #315548;
 }
