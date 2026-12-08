@@ -9,6 +9,9 @@ import styles from "./acceptance.module.css";
 
 type Props = { params: Promise<{ year: string }> };
 
+const classroomPhoto = { label: "Classroom photo", href: "/images/gea-classroom-panorama.jpg" };
+const websiteOrigin = "https://www.livermoregea.org";
+
 const opportunities = [
   { title: "Four years together", text: "Learn alongside a supportive cohort of classmates and teachers throughout high school, without reapplying each year." },
   { title: "Free Monday tutoring", text: "Get help with your classes, strengthen your understanding, and build confidence in your work." },
@@ -41,6 +44,18 @@ export default async function AcceptancePage({ params }: Props) {
   await connection();
   const cohort = getAcceptanceCohort(graduationYear);
   const { expo, isHistorical, outreachSchools, registration, links, coordinator, freshmanSchoolYear } = cohort;
+  const plan = registration?.fourYearPlan
+    ? { label: "LHS four-year plan", href: registration.fourYearPlan }
+    : undefined;
+  const transfer = { label: "LVJUSD transfer information", href: links.districtTransferUrl };
+  const resources = [
+    { label: "GEA website", href: links.website },
+    { label: "Academy curriculum", href: links.curriculum },
+    { label: "Student resources", href: links.resources },
+    { label: "Instagram @lhsgea", href: links.instagram },
+  ];
+  const contact = { label: `Email ${coordinator.name}`, href: `mailto:${coordinator.email}` };
+  const footerLinks = [classroomPhoto, ...(plan ? [plan] : []), transfer, ...resources, contact];
 
   return (
     <article className={styles.page}>
@@ -92,7 +107,7 @@ export default async function AcceptancePage({ params }: Props) {
           <h2 id="classroom-heading">A look inside your future classroom.</h2>
           <figure>
             <Image
-              src="/images/gea-classroom-panorama.jpg"
+              src={classroomPhoto.href}
               alt="Panoramic view of students working in the Fletcher engineering classroom at Livermore High School"
               width={1200}
               height={468}
@@ -100,6 +115,7 @@ export default async function AcceptancePage({ params }: Props) {
             />
             <figcaption>Fletcher engineering classroom · Livermore High School</figcaption>
           </figure>
+          <a className={styles.resourceButton} href={classroomPhoto.href}>View classroom photo</a>
         </div>
       </section>
 
@@ -151,13 +167,11 @@ export default async function AcceptancePage({ params }: Props) {
             ) : !isHistorical && (
               <p>Ask your school counselor about your course registration window.</p>
             )}
-            {registration?.fourYearPlan && (
-              <a className={styles.link} href={registration.fourYearPlan}>View the LHS four-year plan <span aria-hidden="true">↗</span></a>
-            )}
+            {plan && <a className={styles.resourceButton} href={plan.href}>View the {plan.label}</a>}
             <div>
               <h3>Coming from Granada High School?</h3>
               <p>If you need to transfer to Livermore High School, review the district’s intra-district transfer process. In the meantime, register for classes at Granada. Once your transfer is approved, your Livermore High School counselor will place you in your GEA classes.</p>
-              <a className={styles.link} href={links.districtTransferUrl}>LVJUSD transfer information <span aria-hidden="true">↗</span></a>
+              <a className={styles.resourceButton} href={transfer.href}>{transfer.label}</a>
             </div>
           </div>
         </section>
@@ -166,27 +180,45 @@ export default async function AcceptancePage({ params }: Props) {
           <h2 id="connected-heading">Stay connected.</h2>
           <div className={styles.copy}>
             <ul className={styles.resourceList}>
-              <li><a className={styles.link} href={links.website}>GEA website <span aria-hidden="true">→</span></a></li>
-              <li><a className={styles.link} href={links.curriculum}>Academy curriculum <span aria-hidden="true">→</span></a></li>
-              <li><a className={styles.link} href={links.resources}>Student resources <span aria-hidden="true">→</span></a></li>
-              <li><a className={styles.link} href={links.instagram}>Instagram @lhsgea <span aria-hidden="true">↗</span></a></li>
+              {resources.map(({ label, href }) => (
+                <li key={href}><a className={styles.resourceButton} href={href}>{label}</a></li>
+              ))}
             </ul>
             <div>
               <h3>{coordinator.name}</h3>
               <p>Engineering teacher and academy coordinator</p>
-              <a className={styles.link} href={`mailto:${coordinator.email}`}>{coordinator.email}</a>
+              <a className={styles.resourceButton} href={contact.href}>{contact.label}</a>
             </div>
           </div>
         </section>
       </div>
 
-      <footer className={styles.closing}>
-        <div className={styles.wrap}>
-          <Image src="/images/gea-logo-regular.png" width={72} height={72} alt="" />
-          <h2>Welcome, Class of {graduationYear}.</h2>
-          {!isHistorical && <p>Enjoy the rest of eighth grade. We’ll see you in August!</p>}
-          <p className={styles.motto}>Livermore students deserve the best</p>
+      <footer>
+        <div className={styles.closing}>
+          <div className={styles.wrap}>
+            <Image src="/images/gea-logo-regular.png" width={72} height={72} alt="" />
+            <h2>Welcome, Class of {graduationYear}.</h2>
+            {!isHistorical && <p>Enjoy the rest of eighth grade. We’ll see you in August!</p>}
+            <p className={styles.motto}>Livermore students deserve the best</p>
+          </div>
         </div>
+        <section className={styles.footerLinks} aria-labelledby="footer-links-heading">
+          <div className={styles.wrap}>
+            <h2 id="footer-links-heading">Resource links</h2>
+            <p>Open or copy the full address if a button doesn’t work.</p>
+            <dl>
+              {footerLinks.map(({ label, href }) => {
+                const address = new URL(href, websiteOrigin).href;
+                return (
+                  <div key={href}>
+                    <dt>{label}</dt>
+                    <dd><a href={address}>{address.replace(/^mailto:/, "")}</a></dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
+        </section>
       </footer>
     </article>
   );

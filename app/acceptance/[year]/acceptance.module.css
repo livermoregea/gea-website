@@ -234,21 +234,35 @@
   list-style: disc;
 }
 
-.link {
+.resourceButton {
   display: inline-flex;
   align-items: center;
-  gap: 0.55em;
   justify-self: start;
   min-height: 44px;
-  color: var(--green);
+  max-width: 100%;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--green);
+  border-radius: 2px;
+  background: var(--green);
+  color: white;
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: #876107;
-  text-underline-offset: 0.24em;
+  line-height: 1.35;
 }
 
-.link:hover { text-decoration-thickness: 2px; }
-.resourceList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+.resourceButton:hover {
+  background: #102708;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.classroom .resourceButton,
+.copy p + .resourceButton { margin-top: 0.75rem; }
+
+.resourceList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
 
 .closing {
   padding-block: clamp(2.8rem, 7vw, 5rem);
@@ -261,9 +275,53 @@
 .closing h2 { margin-block: 1rem; color: var(--gold); }
 .closing .motto { margin-top: 1.65rem; color: var(--gold); }
 
+.footerLinks {
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+  background: #102708;
+  color: #f7f9f1;
+}
+
+.footerLinks h2 {
+  color: var(--gold);
+  font-size: 1.45rem;
+  letter-spacing: -0.025em;
+}
+
+.footerLinks p { margin-top: 0.5rem; }
+
+.footerLinks dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1.2rem;
+}
+
+.footerLinks dl > div {
+  padding-block: 0.65rem;
+  border-top: 1px solid #58724c;
+}
+
+.footerLinks dt {
+  color: #e1e5d8;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.footerLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: white;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 @media (max-width: 767px) {
   .heroShade { background: linear-gradient(180deg, rgb(10 27 6 / 84%), rgb(10 27 6 / 76%) 40%, rgb(10 27 6 / 88%)); }
-  .split { grid-template-columns: 1fr; }
+  .split, .footerLinks dl { grid-template-columns: 1fr; }
   .opportunityGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -279,5 +337,5 @@
 @media (max-width: 360px) {
   .scroll { gap: 0.35rem; }
   .videoControl { padding-inline: 0.55rem; }
-  .opportunityGrid, .resourceList { grid-template-columns: 1fr; }
+  .opportunityGrid { grid-template-columns: 1fr; }
 }
