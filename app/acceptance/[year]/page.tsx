@@ -10,8 +10,8 @@ import styles from "./acceptance.module.css";
 type Props = { params: Promise<{ year: string }> };
 
 const opportunities = [
-  { title: "Four years together", text: "Learn alongside a supportive cohort of classmates and teachers throughout high school." },
-  { title: "Free Monday tutoring", text: "Bring questions, get help with assignments, and build confidence in your classes." },
+  { title: "Four years together", text: "Learn alongside a supportive cohort of classmates and teachers throughout high school, without reapplying each year." },
+  { title: "Free Monday tutoring", text: "Get help with your classes, strengthen your understanding, and build confidence in your work." },
   { title: "Industry mentorship", text: "Meet working engineers and scientists who can help you explore your interests and future careers." },
   { title: "Two field trips each year", text: "See engineering at work beyond the classroom on two guaranteed engineering-focused trips every school year." },
   { title: "Hands-on engineering", text: "Design, prototype, and build real projects while you study STEM and core subjects like English and social science." },
@@ -69,8 +69,8 @@ export default async function AcceptancePage({ params }: Props) {
         <section id="welcome" className={styles.split} aria-labelledby="welcome-heading">
           <h2 id="welcome-heading">Welcome to the academy.</h2>
           <div className={styles.copy}>
-            <p>Starting high school is a big milestone. As part of the Class of {graduationYear}, you’ll spend the next four years learning alongside classmates who share your curiosity and teachers who want to see you succeed.</p>
-            <p>Bring your questions and your ideas. There’s room here to try things, make friends, and discover what you enjoy building.</p>
+            <p>Starting high school is a big milestone. As part of the Class of {graduationYear}, you’ll spend four years discovering new interests, challenging yourself, and building friendships with the classmates you’ll learn alongside.</p>
+            <p>You’ll build a foundation for college and future careers as you put your ideas to work in your engineering classes.</p>
           </div>
         </section>
 
@@ -93,7 +93,7 @@ export default async function AcceptancePage({ params }: Props) {
           <figure>
             <Image
               src="/images/gea-classroom-panorama.jpg"
-              alt="Panoramic view of the Fletcher engineering classroom at Livermore High School"
+              alt="Panoramic view of students working in the Fletcher engineering classroom at Livermore High School"
               width={1200}
               height={468}
               sizes="(max-width: 1248px) calc(100vw - 48px), 1200px"
@@ -107,8 +107,7 @@ export default async function AcceptancePage({ params }: Props) {
         <section className={styles.split} aria-labelledby="first-day-heading">
           <h2 id="first-day-heading">Your first day in GEA.</h2>
           <div className={styles.copy}>
-            <p>We’re planning welcome activities to help you get your bearings, meet your classmates and teachers, and get comfortable in your new classroom.</p>
-            <p>You’ll get to know the people you’ll learn with and take your first steps into engineering at Livermore High.</p>
+            <p>On your first day of school, we’ll welcome you in your engineering class. We’re planning activities so you can meet your teacher and get to know the classmates you’ll be learning alongside.</p>
           </div>
         </section>
 
@@ -123,13 +122,13 @@ export default async function AcceptancePage({ params }: Props) {
                   {expo.timeLabel}<br />
                   {expo.location}
                 </p>
-                <p>Meet GEA teachers and students and ask us your questions about freshman year.</p>
+                <p>Bring your family to meet GEA teachers and students, learn what to expect, and ask your questions about freshman year.</p>
               </div>
             )}
             {outreachSchools?.length ? (
               <div>
                 <h3>Middle school visits</h3>
-                <p>GEA plans to visit these schools during the admissions cycle.</p>
+                <p>The GEA team plans to visit these schools to introduce the academy and answer questions about life in GEA.</p>
                 <ul className={styles.schoolList}>
                   {outreachSchools.map(school => <li key={school}>{school}</li>)}
                 </ul>
@@ -152,25 +151,12 @@ export default async function AcceptancePage({ params }: Props) {
             ) : !isHistorical && (
               <p>Ask your school counselor about your course registration window.</p>
             )}
-            {registration?.courses?.length ? (
-              <div>
-                <h3>Ninth-grade course selections</h3>
-                <dl className={styles.courses}>
-                  {registration.courses.map(({ subject, name, note }) => (
-                    <div key={subject}>
-                      <dt>{subject}</dt>
-                      <dd><strong>{name}</strong><br />{note}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ) : null}
             {registration?.fourYearPlan && (
-              <a className={styles.link} href={registration.fourYearPlan}>Review the LHS four-year plan <span aria-hidden="true">↗</span></a>
+              <a className={styles.link} href={registration.fourYearPlan}>View the LHS four-year plan <span aria-hidden="true">↗</span></a>
             )}
             <div>
-              <h3>Transferring from Granada High School?</h3>
-              <p>Register for classes at Granada while your transfer is being reviewed. Once it’s approved, your Livermore High School counselor will place you in your GEA classes.</p>
+              <h3>Coming from Granada High School?</h3>
+              <p>If you need to transfer to Livermore High School, review the district’s intra-district transfer process. In the meantime, register for classes at Granada. Once your transfer is approved, your Livermore High School counselor will place you in your GEA classes.</p>
               <a className={styles.link} href={links.districtTransferUrl}>LVJUSD transfer information <span aria-hidden="true">↗</span></a>
             </div>
           </div>

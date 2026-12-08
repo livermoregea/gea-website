@@ -16,7 +16,6 @@ const expoTime = new Intl.DateTimeFormat("en-US", {
 });
 
 type Expo = { title: string; startsAt: string; endsAt: string; location: string };
-type Course = { subject: string; name: string; note: string };
 type CohortDetails = {
   admissionsStartYear: number;
   expo?: Expo;
@@ -24,7 +23,6 @@ type CohortDetails = {
   registration?: {
     dates?: string;
     fourYearPlan?: string;
-    courses?: readonly Course[];
   };
   districtTransferUrl?: string;
   coordinator?: { name: string; email: string };
@@ -51,13 +49,6 @@ const cohorts: Readonly<Partial<Record<number, CohortDetails>>> = {
     outreachSchools: ["Junction Avenue", "East Avenue Middle School", "Christensen Middle School"],
     registration: {
       fourYearPlan: "https://docs.google.com/document/d/15KGX4F2v5vMyK9SIpVjt-EVDJnzYq9SSbJ2IqOlsdjU/edit?usp=sharing",
-      courses: [
-        { subject: "English", name: "English 9 or Honors English 9", note: "Select the “Green” course." },
-        { subject: "Social science", name: "Social Science 9 or Honors", note: "Select the “Green” course." },
-        { subject: "Science", name: "Biology", note: "Select the “Green” course." },
-        { subject: "Mathematics", name: "Algebra 1 w/ Computing & Robotics Intro (“Green”)", note: "Your counselor may place you in a higher course. Geometry w/ Python is also a GEA option." },
-        { subject: "Engineering", name: "Intro to Engineering Design (IED)", note: "Look under Career Technical Education (CTE)." },
-      ],
     },
   },
 };

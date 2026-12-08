@@ -10,10 +10,10 @@ The admissions cycle rolls forward on August 1 in `America/Los_Angeles`. The inc
 
 1. Add the next graduation year to the cohort table in `lib/acceptance-cohorts.ts`. Set its admissions start year and keep past entries.
 2. Confirm the Expo title, start, end and location. Use ISO 8601 timestamps with the applicable Pacific offset. The page removes it at the configured end time. Undated outreach schools display only during their active admissions cycle. Leave unconfirmed fields blank.
-3. Add confirmed registration dates, freshman course selections and the official four-year plan. Without a published registration window, the page directs families to their counselor. Review the district transfer and coordinator defaults and override them in that cohort if needed. Keep student records and contact details out of this public configuration.
+3. Add confirmed registration dates and the official four-year plan. Without a published registration window, the page directs families to their counselor. Review the district transfer and coordinator defaults and override them in that cohort if needed. Keep student records and contact details out of this public configuration.
 4. Run the cohort tests, TypeScript check and production build. Verify the year-specific page on a protected preview, including the video start and pause controls, poster and links. Update the acceptance email with the approved, year-specific URL after production verification.
 
-An unconfigured year has the welcome, general guidance and shared academy links. It omits events, course selections and plan URLs that have not been configured for that year.
+An unconfigured year has the welcome, general guidance and shared academy links. It omits events and plan URLs that have not been configured for that year.
 
 ## Release after manual approval
 
