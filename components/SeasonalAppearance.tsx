@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useHolidayTheme } from "./HolidayThemePreference";
-import ChristmasFlyby from "./ChristmasFlyby";
 import styles from "./seasonal-appearance.module.css";
 
 export function useChristmasTheme() {
@@ -17,7 +16,6 @@ export function ChristmasEffects() {
 
   return <>
     {pathname === "/" && <div className={styles.greetingPosition}>
-      <ChristmasFlyby />
       <p className={styles.greeting}>Happy holidays from Green Engineering Academy!</p>
     </div>}
     <Snowfall />
