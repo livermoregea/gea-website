@@ -2,7 +2,6 @@ import Image from "next/image";
 import LeadershipPhotoNotice, { ProtectedLeadershipPhoto } from "@/components/LeadershipPhotoNotice";
 import { createClient } from "@/lib/supabase/server";
 import { getRoleLabel } from "@/lib/roles";
-import { hasSupabaseConfig } from "@/lib/supabase/config";
 import { loadLeadershipRoles } from "@/lib/leadership-roles";
 
 export const revalidate = 0;
@@ -16,20 +15,18 @@ type Member = {
   display_order: number;
 };
 
-type FormerMember = Member & {
+type FormerMember = Pick<Member, "role" | "name" | "photo_url"> & {
   id: string;
   school_year: string;
 };
 
 export default async function LeadershipPage() {
   const supabase = await createClient();
-  const { data: members } = hasSupabaseConfig()
-    ? await supabase.from("leadership_members").select("*")
-    : { data: [] };
-  const { data: formerMembers } = hasSupabaseConfig()
-    ? await supabase.from("leadership_history").select("*").order("school_year", { ascending: false }).order("display_order")
-    : { data: [] as FormerMember[] };
-  const { roles } = await loadLeadershipRoles(supabase);
+  const [{ data: members }, { data: formerMembers }, { roles }] = await Promise.all([
+    supabase.from("leadership_members").select("role, name, contact_email, bio, photo_url, display_order"),
+    supabase.from("leadership_history").select("id, school_year, role, name, photo_url").order("school_year", { ascending: false }).order("display_order"),
+    loadLeadershipRoles(supabase),
+  ]);
   const memberByRole = new Map<string, Member>((members ?? []).map((m: Member) => [m.role, m]));
   const orderedRoles = roles.filter((role) => role.active).sort((a, b) => {
     const aOrder = memberByRole.get(a.slug)?.display_order ?? a.display_order;

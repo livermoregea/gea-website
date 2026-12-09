@@ -2,8 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
-import { normalizeAnnouncementLink } from "@/lib/announcement-links";
+import { normalizeAnnouncementLink, PUBLIC_ANNOUNCEMENT_REFRESH_MS } from "@/lib/announcement-links";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
 
 type AnnouncementKind = "popup" | "banner";
@@ -29,10 +28,6 @@ export type WebsiteAnnouncement = {
 };
 
 const DISMISS_PREFIX = "gea_website_announcement";
-
-function isAnnouncementScope(scope: string): scope is AnnouncementScope {
-  return scope === "site" || scope === "home";
-}
 
 function isButtonVariant(value: string): value is ButtonVariant {
   return value === "primary" || value === "secondary";
@@ -74,46 +69,48 @@ export default function SiteAnnouncements({
 }) {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const initialBanner = initialAnnouncements.find(
-    (row) => row.kind === "banner" && (row.scope === "site" || pathname === "/")
-  ) ?? null;
-  const initialPopup = initialAnnouncements.find(
-    (row) => row.kind === "popup" && (row.scope === "site" || pathname === "/")
-  ) ?? null;
-  const [banner, setBanner] = useState<WebsiteAnnouncement | null>(initialBanner);
-  const [popup, setPopup] = useState<WebsiteAnnouncement | null>(initialPopup);
+  const [rows, setRows] = useState(initialAnnouncements);
+  const banner = rows.find(row => row.kind === "banner" && (row.scope === "site" || pathname === "/")) ?? null;
+  const popup = rows.find(row => row.kind === "popup" && (row.scope === "site" || pathname === "/")) ?? null;
   const [popupOpen, setPopupOpen] = useState(false);
   const [dontShowAgain, setDontShowAgain] = useState(false);
 
   useEffect(() => {
-    async function load() {
-      if (!hasSupabaseConfig()) {
-        setBanner(null);
-        setPopup(null);
-        return;
-      }
-
-      const supabase = createClient();
-      const { data } = await supabase
-        .from("website_announcements")
-        .select("kind, is_enabled, scope, title, body, buttons, allow_dont_show_again, updated_at")
-        .eq("is_enabled", true);
-
-      const rows = ((data as WebsiteAnnouncement[]) ?? []).filter((row) => isAnnouncementScope(row.scope));
-      const nextBanner = rows.find((row) => row.kind === "banner" && (row.scope === "site" || pathname === "/")) ?? null;
-      const nextPopup = rows.find((row) => row.kind === "popup" && (row.scope === "site" || pathname === "/")) ?? null;
-
-      setBanner(nextBanner);
-      setPopup(nextPopup);
-    }
-
-    load();
-  }, [pathname]);
+    setRows(initialAnnouncements);
+  }, [initialAnnouncements]);
 
   useEffect(() => {
+    const controller = new AbortController();
+    let lastCheck = Date.now();
+    async function refresh() {
+      if (document.hidden || Date.now() - lastCheck < PUBLIC_ANNOUNCEMENT_REFRESH_MS) return;
+      lastCheck = Date.now();
+      try {
+        const response = await fetch("/api/site-announcements", { signal: controller.signal });
+        if (!response.ok) return;
+        const next: WebsiteAnnouncement[] = await response.json();
+        if (controller.signal.aborted) return;
+        setRows(previous => previous.length === next.length &&
+          previous.every((row, index) => row.kind === next[index].kind && row.updated_at === next[index].updated_at)
+          ? previous : next);
+      } catch {
+        // Keep the announcements already shown if a background refresh fails.
+      }
+    }
+
+    const timer = window.setInterval(refresh, PUBLIC_ANNOUNCEMENT_REFRESH_MS);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+
+  useEffect(() => {
+    setDontShowAgain(false);
     if (!popup) {
       setPopupOpen(false);
-      setDontShowAgain(false);
       return;
     }
 

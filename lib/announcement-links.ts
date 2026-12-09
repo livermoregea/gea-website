@@ -1,3 +1,5 @@
+export const PUBLIC_ANNOUNCEMENT_REFRESH_MS = 30_000;
+
 // Accept pasted website addresses without treating bare domains as local paths.
 export function normalizeAnnouncementLink(value: string): string | null {
   const href = value.trim();

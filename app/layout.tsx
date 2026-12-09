@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import "katex/dist/katex.min.css";
 import "./globals.css";
 import { ChristmasEffects } from "@/components/SeasonalAppearance";
 import { HolidayThemeProvider } from "@/components/HolidayThemePreference";
@@ -12,9 +11,7 @@ import { WorkspaceActivityProvider } from "@/components/WorkspaceActivityProvide
 import Footer from "@/components/Footer";
 import RouteFooter from "@/components/RouteFooter";
 import SiteAnnouncements from "@/components/SiteAnnouncements";
-import { createClient } from "@/lib/supabase/server";
-import { hasSupabaseConfig } from "@/lib/supabase/config";
-import type { WebsiteAnnouncement } from "@/components/SiteAnnouncements";
+import { readPublicAnnouncements } from "@/lib/public-announcements";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -66,15 +63,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  let initialAnnouncements: WebsiteAnnouncement[] = [];
-  if (hasSupabaseConfig()) {
-    const supabase = await createClient();
-    const { data } = await supabase
-      .from("website_announcements")
-      .select("kind, is_enabled, scope, title, body, buttons, allow_dont_show_again, updated_at")
-      .eq("is_enabled", true);
-    initialAnnouncements = (data as WebsiteAnnouncement[]) ?? [];
-  }
+  const initialAnnouncements = await readPublicAnnouncements().catch(() => []);
 
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
