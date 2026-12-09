@@ -102,7 +102,14 @@ test('active officer callback binds the verified Discord identity after checking
 });
 test('Site URL OAuth error is forwarded for authenticated recovery, without reflecting descriptions', async () => {
   const f = fixture();
-  const middleware = load('middleware.ts', { ...f.dependencies, '@supabase/ssr': {}, '@/lib/site-features': { BUILDERS_ENABLED: false } });
+  const middleware = load('middleware.ts', {
+    ...f.dependencies,
+    '@supabase/ssr': {},
+    '@/lib/site-features': { BUILDERS_ENABLED: false },
+    '@/lib/acceptance-cohorts': {},
+    '@/lib/acceptance-path': load('lib/acceptance-path.ts'),
+    '@/lib/supabase/session-cookie': load('lib/supabase/session-cookie.ts'),
+  });
   const url = 'https://gea.test/?error_code=identity_already_exists&error_description=untrusted';
   const response = await middleware.middleware({ url, nextUrl: new URL(url) });
   assert.equal(response.headers.get('location'), 'https://gea.test/auth/callback?error_code=identity_already_exists');
