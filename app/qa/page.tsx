@@ -88,9 +88,9 @@ export default async function QAPage() {
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Admissions</p>
         <h2 className="mt-2 font-display text-xl text-forest">Interested in GEA?</h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-graphite/80 sm:text-base">
-          Academy applications open in late November. You can still explore the curriculum and learn about the program here.
+          Visit the Apply page for the GEA application form, district transfer information, and next steps.
         </p>
-        <Link href="/curriculum" className="mt-5 inline-flex min-h-11 items-center rounded-sm bg-forest px-4 py-2.5 text-sm text-paper transition hover:bg-forestdeep">Explore the curriculum</Link>
+        <Link href="/apply" prefetch={false} className="mt-5 inline-flex min-h-11 items-center rounded-sm bg-forest px-4 py-2.5 text-sm text-paper transition hover:bg-forestdeep">Go to the Apply page</Link>
       </div>
 
       <div className="dim-divider my-12" />
@@ -153,9 +153,9 @@ export default async function QAPage() {
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Admissions</p>
         <h2 className="mt-2 font-display text-xl text-forest">Questions about joining GEA?</h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-graphite/80 sm:text-base">
-          Academy applications open in late November. Contact GEA if you have questions about the program.
+          Ready to apply? Visit the Apply page for the application form and information about joining GEA.
         </p>
-        <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center rounded-sm bg-forest px-4 py-2.5 text-sm text-paper transition hover:bg-forestdeep">Contact GEA</Link>
+        <Link href="/apply" prefetch={false} className="mt-5 inline-flex min-h-11 items-center rounded-sm bg-forest px-4 py-2.5 text-sm text-paper transition hover:bg-forestdeep">Go to the Apply page</Link>
       </div>
     </div>
   );
