@@ -20,6 +20,25 @@ type FormerMember = Pick<Member, "role" | "name" | "photo_url"> & {
   school_year: string;
 };
 
+const photoBucket = process.env.NEXT_PUBLIC_SUPABASE_URL
+  ? new URL("/storage/v1/object/public/leadership-photos/", process.env.NEXT_PUBLIC_SUPABASE_URL).href
+  : null;
+
+function LeadershipPhoto({ src, alt, sizes, eager = false }: {
+  src: string;
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+}) {
+  const loading = eager ? "eager" : "lazy";
+  if (photoBucket && src.startsWith(photoBucket) && !/[?#]/.test(src)) {
+    return <Image src={src} alt={alt} fill sizes={sizes} loading={loading} draggable={false} className="object-cover" />;
+  }
+  // Keep older photos from external hosts usable with their original URLs.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt={alt} loading={loading} decoding="async" draggable={false} className="h-full w-full object-cover" />;
+}
+
 export default async function LeadershipPage() {
   const supabase = await createClient();
   const [{ data: members }, { data: formerMembers }, { roles }] = await Promise.all([
@@ -50,7 +69,7 @@ export default async function LeadershipPage() {
       <div className="dim-divider my-8" />
 
       <div id="roles" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {orderedRoles.map((role) => {
+        {orderedRoles.map((role, index) => {
           const member = memberByRole.get(role.slug);
 
           return (
@@ -60,9 +79,13 @@ export default async function LeadershipPage() {
             >
               {member?.photo_url ? (
                 <div className="border-b border-forest/10 bg-paper/70">
-                  <ProtectedLeadershipPhoto className="flex aspect-[4/5] items-center justify-center overflow-hidden bg-forest/[0.02]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={member.photo_url} alt={member.name} draggable={false} className="h-full w-full object-cover" />
+                  <ProtectedLeadershipPhoto className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-forest/[0.02]">
+                    <LeadershipPhoto
+                      src={member.photo_url}
+                      alt={member.name}
+                      sizes="(min-width: 1280px) 296px, (min-width: 1024px) calc((100vw - 80px) / 3), (min-width: 640px) calc((100vw - 64px) / 2), calc(100vw - 32px)"
+                      eager={index === 0}
+                    />
                   </ProtectedLeadershipPhoto>
                 </div>
               ) : null}
@@ -129,9 +152,8 @@ export default async function LeadershipPage() {
                     <div key={member.id} className="flex items-center gap-3 rounded-sm bg-forest/[0.03] p-4 ring-1 ring-forest/5">
                       <div className="flex aspect-[4/5] w-12 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-forest/10 bg-paper">
                         {member.photo_url ? (
-                          <ProtectedLeadershipPhoto className="h-full w-full">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={member.photo_url} alt={member.name} draggable={false} className="h-full w-full object-cover" />
+                          <ProtectedLeadershipPhoto className="relative h-full w-full">
+                            <LeadershipPhoto src={member.photo_url} alt={member.name} sizes="48px" />
                           </ProtectedLeadershipPhoto>
                         ) : (
                           <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent">{member.name.split(" ").filter(Boolean).map((part) => part[0]).slice(0, 2).join("")}</span>

@@ -17,29 +17,56 @@ const slides = [
 
 export default function HomeHeroCarousel({ className = "" }: { className?: string }) {
   const [active, setActive] = useState(0);
+  const [requested, setRequested] = useState(0);
+  const [previous, setPrevious] = useState<number | null>(null);
+  const [initialReady, setInitialReady] = useState(false);
   const [paused, setPaused] = useState<boolean | null>(null);
   const reducedMotion = useReducedMotion();
   const isPaused = paused ?? reducedMotion;
   const total = slides.length;
   useEffect(() => {
-    if (isPaused) return;
-    const timer = window.setInterval(() => {
-      if (!document.hidden) setActive(index => (index + 1) % total);
-    }, 6500);
+    if (isPaused || !initialReady || requested !== active) return;
+    const advance = () => {
+      if (!document.hidden) setRequested((active + 1) % total);
+    };
+    const timer = window.setInterval(advance, 6500);
     return () => window.clearInterval(timer);
-  }, [isPaused, total]);
+  }, [active, initialReady, isPaused, requested, total]);
 
-  const visible = new Set([active, (active + 1) % total, (active - 1 + total) % total]);
+  const visible = new Set([previous, active, requested]);
+  useEffect(() => {
+    if (requested !== previous || requested === active) return;
+    setPrevious(active);
+    setActive(requested);
+  }, [active, previous, requested]);
+
+  function imageReady(index: number) {
+    if (index === 0) setInitialReady(true);
+    if (index !== requested || index === active) return;
+    setPrevious(active);
+    setActive(index);
+  }
   const controls = "inline-flex h-11 min-w-11 items-center justify-center rounded-full text-paper transition hover:bg-white/15";
   function changeSlide(direction: number) {
     setPaused(true);
-    setActive(index => (index + direction + total) % total);
+    setRequested(index => (index + direction + total) % total);
   }
   return (
     <div className={`absolute inset-0 z-0 h-full w-full ${className}`} role="region" aria-roledescription="carousel" aria-label="GEA photographs">
       <div className="absolute inset-0 overflow-hidden">
-        {slides.map((slide, index) => visible.has(index) && (
-          <Image key={slide.src} src={slide.src} alt={slide.alt} fill priority={index === 0} sizes="100vw" className={`object-cover object-center transition-opacity duration-700 ${active === index ? "opacity-100" : "opacity-0"}`} aria-hidden={active !== index} />
+        {Array.from(visible, index => index !== null && (
+          <Image
+            key={slides[index].src}
+            src={slides[index].src}
+            alt={slides[index].alt}
+            fill
+            priority={index === 0 && !initialReady}
+            loading={index === 0 && !initialReady ? undefined : "eager"}
+            sizes="100vw"
+            className={`object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${active === index ? "opacity-100" : "opacity-0"}`}
+            aria-hidden={active !== index}
+            onLoad={() => imageReady(index)}
+          />
         ))}
       </div>
       <div aria-hidden="true" className="absolute inset-0 z-10 bg-gradient-to-r from-[#0B2418]/95 via-[#0B2418]/65 to-[#0B2418]/10" />

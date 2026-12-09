@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -39,8 +40,24 @@ export default function HeroVideo({
   const isPaused = paused ?? (reducedMotion || deferAutoplay);
   const [hasRequestedVideo, setHasRequestedVideo] = useState(false);
   useEffect(() => {
-    if (!isPaused) setHasRequestedVideo(true);
-  }, [isPaused]);
+    if (isPaused || hasRequestedVideo) return;
+    if (!deferOnMobile || paused === false) {
+      setHasRequestedVideo(true);
+      return;
+    }
+
+    let timer: number | undefined;
+    const schedule = () => {
+      timer = window.setTimeout(() => setHasRequestedVideo(true), 800);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+
+    return () => {
+      window.removeEventListener("load", schedule);
+      window.clearTimeout(timer);
+    };
+  }, [deferOnMobile, hasRequestedVideo, isPaused, paused]);
   const loadVideo = !deferOnMobile || hasRequestedVideo;
   useEffect(() => {
     const video = videoRef.current;
@@ -55,8 +72,9 @@ export default function HeroVideo({
       <div
         aria-hidden="true"
         className="ssp-hero-video pointer-events-none absolute inset-0 select-none bg-cover bg-center"
-        style={{ backgroundImage: `url("${poster}")` }}
+        style={!deferOnMobile ? { backgroundImage: `url("${poster}")` } : undefined}
       >
+        {deferOnMobile && <Image src={poster} alt="" fill sizes="100vw" priority className="object-cover" />}
         {!failed && loadVideo && (
           <video
             ref={videoRef}
@@ -65,8 +83,8 @@ export default function HeroVideo({
             loop
             playsInline
             preload={preload}
-            poster={poster}
-            className={`h-full w-full object-cover ${playing ? "opacity-100" : "opacity-0"}`}
+            poster={deferOnMobile ? undefined : poster}
+            className={`relative h-full w-full object-cover ${playing ? "opacity-100" : "opacity-0"}`}
             tabIndex={-1}
             disablePictureInPicture
             disableRemotePlayback

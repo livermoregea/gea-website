@@ -34,7 +34,7 @@ export default function ContactPage() {
         </div>
         <figure className="overflow-hidden rounded-2xl bg-white ring-1 ring-forest/10">
           <div className="relative aspect-[4/3]">
-            <Image src={downtownArchitecture.photos[1].src} alt={downtownArchitecture.photos[1].alt} fill priority sizes="(min-width: 1024px) 550px, 100vw" className="object-cover" />
+            <Image src={downtownArchitecture.photos[1].src} alt={downtownArchitecture.photos[1].alt} fill priority sizes="(min-width: 1152px) 536px, (min-width: 1024px) calc((100vw - 80px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" className="object-cover" />
           </div>
           <figcaption className="px-5 py-4 text-sm text-forest">GEA juniors pause for a group photo during a walking tour exploring downtown Livermore’s historic buildings and architectural styles.</figcaption>
         </figure>

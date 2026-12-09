@@ -50,7 +50,7 @@ export default function CurriculumPage() {
         </div>
         <figure className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-forest/10">
           <div className="relative aspect-video">
-            <Image src={seniorCapstone.photos[6].src} alt={seniorCapstone.photos[6].alt} fill priority sizes="(min-width: 1024px) 550px, 100vw" className="object-cover" />
+            <Image src={seniorCapstone.photos[6].src} alt={seniorCapstone.photos[6].alt} fill priority sizes="(min-width: 1152px) 536px, (min-width: 1024px) calc((100vw - 80px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" className="object-cover" />
           </div>
           <figcaption className="px-5 py-4 text-sm text-forest">Real tools. Room to experiment. A pathway to keep growing.</figcaption>
         </figure>

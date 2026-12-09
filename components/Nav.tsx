@@ -132,7 +132,7 @@ export default function Nav() {
     <header className={`sticky top-0 z-40 border-b border-forest/10 bg-paper/95 backdrop-blur ${showSeasonalTrim ? seasonal.seasonalHeader : ""}`}>
       <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
         <div className="flex items-center justify-between gap-3">
-          <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
+          <Link href="/" prefetch={false} className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
             <WorkspaceLogo />
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="truncate font-display text-sm font-medium tracking-wide text-forestdeep sm:text-base">
@@ -148,6 +148,7 @@ export default function Nav() {
               <Link
                 key={l.href}
                 href={l.href}
+                prefetch={false}
                 aria-current={pathname === l.href || (l.href !== "/" && pathname.startsWith(`${l.href}/`)) ? "page" : undefined}
                 className="inline-flex min-h-11 items-center rounded-sm font-mono text-xs uppercase tracking-[0.15em] text-forestdeep transition hover:text-forest aria-[current=page]:text-forest aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
               >
@@ -225,6 +226,7 @@ export default function Nav() {
               <Link
                 key={l.href}
                 href={l.href}
+                prefetch={false}
                 onClick={() => setOpen(false)}
                 aria-current={pathname === l.href || (l.href !== "/" && pathname.startsWith(`${l.href}/`)) ? "page" : undefined}
                 className="flex min-h-11 items-center justify-start rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] text-forestdeep transition hover:bg-forest/[0.06] aria-[current=page]:bg-forest/[0.08] aria-[current=page]:font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-4"

@@ -39,7 +39,7 @@ export default async function CommunityEventPage({ params }: Props) {
         <figure>
           <a href={featured.src} target="_blank" rel="noopener noreferrer" className="block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-forest/5">
-              <Image src={featured.src} alt={featured.alt} fill priority sizes="(min-width: 1024px) 550px, 100vw" className="object-contain" />
+              <Image src={featured.src} alt={featured.alt} fill priority sizes="(min-width: 1152px) 536px, (min-width: 1024px) calc((100vw - 80px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" className="object-contain" />
             </div>
             <span className="sr-only">Open larger photo in a new tab</span>
           </a>

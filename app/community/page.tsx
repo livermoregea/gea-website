@@ -22,7 +22,7 @@ export default function CommunityPage() {
           </div>
           <figure className="overflow-hidden rounded-2xl bg-paper/5 ring-1 ring-paper/20">
             <div className="relative aspect-video">
-              <Image src={junctionStemNight.photos[0].src} alt={junctionStemNight.photos[0].alt} fill priority sizes="(min-width: 1024px) 550px, 100vw" className="object-contain" />
+              <Image src={junctionStemNight.photos[0].src} alt={junctionStemNight.photos[0].alt} fill priority sizes="(min-width: 1152px) 536px, (min-width: 1024px) calc((100vw - 80px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" className="object-contain" />
             </div>
             <figcaption className="px-5 py-4 text-sm text-paper/90">Index card boats, curious builders, and a 35-marble success at Junction STEM Night.</figcaption>
           </figure>

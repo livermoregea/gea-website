@@ -43,7 +43,7 @@ export default function Footer() {
               </p>
               <div className="mt-3 flex flex-wrap gap-3">
                 {socialLinks.map((link) => (
-                  <Link
+                  <Link prefetch={false}
                     key={link.label}
                     href={link.href}
                     target="_blank"
@@ -66,19 +66,19 @@ export default function Footer() {
                 Find GEA coordinator emails, the official counseling-services page, the GEA email,
                 and social links on one page.
               </p>
-              <Link
+              <Link prefetch={false}
                 href="/contact"
                 className="mt-4 inline-flex min-h-11 items-center justify-center rounded-sm border border-paper/20 px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-paper transition hover:border-gold hover:text-accent"
               >
                 Open Contact Page
               </Link>
               <p className="mt-4">
-                <Link href="/community" className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.18em] text-accent underline decoration-paper/25 underline-offset-4">
+                <Link prefetch={false} href="/community" className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.18em] text-accent underline decoration-paper/25 underline-offset-4">
                   Community In Action
                 </Link>
               </p>
               <p className="mt-2">
-                <Link
+                <Link prefetch={false}
                   href="/privacy"
                   className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.18em] text-accent underline decoration-paper/25 underline-offset-4"
                 >
