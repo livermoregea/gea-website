@@ -4,6 +4,7 @@ import { BUILDERS_ENABLED } from "@/lib/site-features";
 import { getActiveGraduationYear } from "@/lib/acceptance-cohorts";
 import { isAcceptancePath } from "@/lib/acceptance-path";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
+import { hasSupabaseSessionCookie } from "@/lib/supabase/session-cookie";
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
@@ -43,7 +44,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.rewrite(unavailable, { status: 404, headers: { "X-Robots-Tag": "noindex" } });
   }
 
-  if (!hasSupabaseConfig()) {
+  if (!hasSupabaseConfig() || !hasSupabaseSessionCookie(request.cookies.getAll().map(({ name }) => name))) {
     return NextResponse.next();
   }
 

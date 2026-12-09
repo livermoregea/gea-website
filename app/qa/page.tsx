@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
+import { hasSupabaseSessionCookie } from "@/lib/supabase/session-cookie";
 
 export const revalidate = 0;
 
@@ -59,7 +61,7 @@ const faqs = [
 ];
 
 export default async function QAPage() {
-  if (hasSupabaseConfig()) {
+  if (hasSupabaseConfig() && hasSupabaseSessionCookie((await cookies()).getAll().map(({ name }) => name))) {
     const supabase = await createClient();
     const {
       data: { user },

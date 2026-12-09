@@ -11,7 +11,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { createClient } from "@/lib/supabase/client";
+import { hasSupabaseSessionCookie } from "@/lib/supabase/session-cookie";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
 
 const links = [
@@ -30,7 +30,7 @@ export default function Nav() {
   const [accountOpen, setAccountOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [accountError, setAccountError] = useState<string | null>(null);
-  const [accountReady, setAccountReady] = useState(false);
+  const [hasSessionCookie, setHasSessionCookie] = useState(false);
   const [isSignedIn, setIsSignedIn] = useState(false);
   const pathname = usePathname();
   const showSeasonalTrim = festive && !isAcceptancePath(pathname);
@@ -48,31 +48,41 @@ export default function Nav() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!hasSupabaseConfig()) {
-      setAccountReady(true);
+    if (!hasSupabaseConfig()) return;
+    function checkCookie() {
+      setHasSessionCookie(hasSupabaseSessionCookie(document.cookie.split(";").map(pair => pair.trim().split("=")[0])));
+    }
+    checkCookie();
+    window.addEventListener("focus", checkCookie);
+    return () => window.removeEventListener("focus", checkCookie);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!hasSessionCookie) {
       setIsSignedIn(false);
       return;
     }
 
-    const supabase = createClient();
     let mounted = true;
-
-    supabase.auth.getUser().then(({ data }: { data: { user: unknown | null } }) => {
+    let unsubscribe: (() => void) | undefined;
+    void import("@/lib/supabase/client").then(async ({ createClient }) => {
       if (!mounted) return;
-      setIsSignedIn(Boolean(data.user));
-      setAccountReady(true);
-    });
-
-    const { data } = supabase.auth.onAuthStateChange((_event: string, session: Session | null) => {
-      if (!mounted) return;
-      setIsSignedIn(Boolean(session?.user));
+      const supabase = createClient();
+      const { data } = supabase.auth.onAuthStateChange((event: string, session: Session | null) => {
+        if (mounted && event !== "INITIAL_SESSION") setIsSignedIn(Boolean(session?.user));
+      });
+      unsubscribe = () => data.subscription.unsubscribe();
+      const { data: userData } = await supabase.auth.getUser();
+      if (mounted) setIsSignedIn(Boolean(userData.user));
+    }).catch(() => {
+      if (mounted) setIsSignedIn(false);
     });
 
     return () => {
       mounted = false;
-      data.subscription.unsubscribe();
+      unsubscribe?.();
     };
-  }, []);
+  }, [hasSessionCookie]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -109,9 +119,10 @@ export default function Nav() {
     if (!window.dispatchEvent(new Event("gea:before-navigation", { cancelable: true }))) return;
     setSigningOut(true); setAccountError(null);
     try {
+      const { createClient } = await import("@/lib/supabase/client");
       const { error } = await createClient().auth.signOut();
       if (error) { setAccountError("Could not sign out. Check your connection and try again."); return; }
-      setIsSignedIn(false); setAccountOpen(false); setOpen(false);
+      setHasSessionCookie(false); setIsSignedIn(false); setAccountOpen(false); setOpen(false);
       router.push("/"); router.refresh();
     } catch { setAccountError("Could not sign out. Check your connection and try again."); }
     finally { setSigningOut(false); }
@@ -146,7 +157,7 @@ export default function Nav() {
           </nav>
           <div className="hidden shrink-0 items-center sm:flex">
             <div ref={accountRef} className="relative">
-              {accountReady && isSignedIn ? (
+              {isSignedIn ? (
                 <>
                   <button
                     ref={accountButtonRef}
@@ -163,6 +174,7 @@ export default function Nav() {
                     <div id="account-links" className="absolute right-0 top-full z-50 mt-2 w-56 rounded-sm border border-forest/10 bg-paper p-2 shadow-lg shadow-forest/10">
                       <Link
                         href="/account/redirect"
+                        prefetch={false}
                         onClick={() => setAccountOpen(false)}
                         className="flex min-h-11 items-center rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] text-forestdeep transition hover:bg-forest/[0.06]"
                       >
@@ -183,6 +195,7 @@ export default function Nav() {
               ) : (
                 <Link
                   href="/login"
+                  prefetch={false}
                   className="inline-flex min-h-11 items-center justify-center rounded-full border border-forest/20 px-5 py-2 font-mono text-xs uppercase tracking-[0.12em] text-forest transition hover:bg-forest/5"
                 >
                   Sign in
@@ -219,10 +232,11 @@ export default function Nav() {
                 {l.label}
               </Link>
             ))}
-            {accountReady && isSignedIn ? (
+            {isSignedIn ? (
               <>
                 <Link
                   href="/account/redirect"
+                  prefetch={false}
                   onClick={() => setOpen(false)}
                   className="flex min-h-11 items-center justify-start rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] text-forestdeep transition hover:bg-forest/[0.06]"
                 >
@@ -241,6 +255,7 @@ export default function Nav() {
             ) : (
               <Link
                 href="/login"
+                prefetch={false}
                 onClick={() => setOpen(false)}
                 className="flex min-h-11 items-center justify-start rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] text-forestdeep transition hover:bg-forest/[0.06]"
               >
