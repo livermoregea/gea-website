@@ -148,7 +148,7 @@ export default async function AcceptancePage({ params }: Props) {
         </section>
 
         <section className={styles.split} aria-labelledby="meet-heading">
-          <h2 id="meet-heading">Come meet us.</h2>
+          <h2 id="meet-heading">{expo ? "Come meet us at Expo Night." : "Come meet us."}</h2>
           <div className={styles.copy}>
             {expo && (
               <div className={styles.event}>

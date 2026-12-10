@@ -14,6 +14,7 @@ test("the current cohort has its confirmed expo and no invented registration dat
   const cohort = getAcceptanceCohort(2031, new Date("2026-12-08T04:00:00Z"));
   assert.equal(cohort.freshmanSchoolYear, "2027–2028");
   assert.equal(cohort.expo.title, "LHS Expo Night");
+  assert.equal(cohort.expo.location, "The Livermore High Gym");
   assert.equal(cohort.expo.dateLabel, "Wednesday, January 13, 2027");
   assert.match(cohort.expo.timeLabel, /6:00.*7:00.*PM/);
   assert.deepEqual(cohort.outreachSchools, [

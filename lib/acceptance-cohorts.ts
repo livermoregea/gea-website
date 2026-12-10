@@ -49,7 +49,7 @@ const cohorts: Readonly<Partial<Record<number, CohortDetails>>> = {
       title: "LHS Expo Night",
       startsAt: "2027-01-13T18:00:00-08:00",
       endsAt: "2027-01-13T19:00:00-08:00",
-      location: "Livermore High School",
+      location: "The Livermore High Gym",
     },
     outreachSchools: [
       "Junction Avenue",
