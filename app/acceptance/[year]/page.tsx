@@ -43,7 +43,7 @@ export default async function AcceptancePage({ params }: Props) {
   const graduationYear = getGraduationYear((await params).year);
   await connection();
   const cohort = getAcceptanceCohort(graduationYear);
-  const { expo, isHistorical, outreachSchools, registration, links, coordinator, freshmanSchoolYear } = cohort;
+  const { expo, isHistorical, outreachSchools, registration, links, coordinator, freshmanSchoolYear, welcomeVideo } = cohort;
   const plan = registration?.fourYearPlan
     ? { label: "LHS four-year plan", href: registration.fourYearPlan }
     : undefined;
@@ -82,6 +82,30 @@ export default async function AcceptancePage({ params }: Props) {
           <div className={styles.copy}>
             <p>Starting high school is a big milestone. As part of the Class of {graduationYear}, you’ll spend four years discovering new interests, challenging yourself, and building friendships with the classmates you’ll learn alongside.</p>
             <p>You’ll build a foundation for college and future careers as you put your ideas to work in your engineering classes.</p>
+            {welcomeVideo && (
+              <a
+                className={styles.welcomeVideo}
+                href={welcomeVideo.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Watch the welcome video on YouTube (opens in a new tab)"
+              >
+                <Image
+                  src={welcomeVideo.thumbnail}
+                  alt=""
+                  width={1280}
+                  height={720}
+                  sizes="(max-width: 767px) 90vw, (max-width: 1328px) 49vw, 644px"
+                />
+                <span className={styles.welcomeVideoCaption}>
+                  <span className={styles.welcomeVideoTitle}>
+                    <span className={styles.welcomeVideoPlay} aria-hidden="true" />
+                    Watch the welcome video
+                  </span>
+                  <span className={styles.welcomeVideoDestination} aria-hidden="true">YouTube ↗</span>
+                </span>
+              </a>
+            )}
           </div>
         </section>
 

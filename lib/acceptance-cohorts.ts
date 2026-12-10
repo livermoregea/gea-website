@@ -20,6 +20,7 @@ type CohortDetails = {
   admissionsStartYear: number;
   expo?: Expo;
   outreachSchools?: readonly string[];
+  welcomeVideo?: { href: string; thumbnail: string };
   registration?: {
     dates?: string;
     fourYearPlan?: string;
@@ -40,6 +41,10 @@ const academy = {
 const cohorts: Readonly<Partial<Record<number, CohortDetails>>> = {
   2031: {
     admissionsStartYear: 2026,
+    welcomeVideo: {
+      href: "https://www.youtube.com/watch?v=pfpWsu_Y534",
+      thumbnail: "/images/gea-acceptance-welcome-2031.jpg",
+    },
     expo: {
       title: "LHS Expo Night",
       startsAt: "2027-01-13T18:00:00-08:00",
@@ -82,6 +87,7 @@ export function getAcceptanceCohort(graduationYear: number, now = new Date()) {
       timeLabel: expoTime.formatRange(new Date(expo.startsAt), new Date(expo.endsAt)),
     } : undefined,
     outreachSchools: graduationYear === getActiveGraduationYear(now) ? details?.outreachSchools : undefined,
+    welcomeVideo: details?.welcomeVideo,
     registration: details?.registration,
     links: { ...academy, districtTransferUrl: details?.districtTransferUrl ?? academy.districtTransferUrl },
     coordinator: details?.coordinator ?? academy.coordinator,

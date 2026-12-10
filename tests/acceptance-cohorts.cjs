@@ -23,6 +23,7 @@ test("the current cohort has its confirmed expo and no invented registration dat
     "Mendenhall Middle School",
   ]);
   assert.equal(cohort.registration.dates, undefined);
+  assert.equal(cohort.welcomeVideo.href, "https://www.youtube.com/watch?v=pfpWsu_Y534");
 });
 
 test("the Expo expires at its configured end and past cohorts keep their own year", () => {
@@ -43,6 +44,7 @@ test("future cohorts never inherit this cohort’s events, course plan, or regis
   assert.equal(future.expo, undefined);
   assert.equal(future.outreachSchools, undefined);
   assert.equal(future.registration, undefined);
+  assert.equal(future.welcomeVideo, undefined);
 });
 
 test("route matching leaves unrelated routes alone", () => {
