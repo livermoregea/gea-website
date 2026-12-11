@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { junctionStemNight } from "@/lib/academy-photos";
 import CommunityProjectCards from "@/components/CommunityProjectCards";
 
 export const metadata: Metadata = {
@@ -12,20 +11,24 @@ export const metadata: Metadata = {
 export default function CommunityPage() {
   return (
     <div className="bg-paper">
-      <section className="bg-forestdeep bg-blueprintgrid bg-grid text-paper">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-2">
+      <section className="relative isolate overflow-hidden bg-forestdeep bg-blueprintgrid bg-grid text-paper">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-72 [mask-image:linear-gradient(to_bottom,black_48%,transparent_92%)] sm:h-80 lg:inset-y-0 lg:left-auto lg:h-auto lg:w-3/5 lg:[mask-image:linear-gradient(to_right,transparent,black_8%)] xl:w-[52%]">
+          <Image
+            src="/images/ssp/gea-at-ssp.webp"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1280px) 52vw, (min-width: 1024px) 60vw, 100vw"
+            className="object-cover object-[25%_58%] lg:object-[left_58%]"
+          />
+        </div>
+        <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-52 sm:px-6 sm:pt-60 lg:flex lg:min-h-[28rem] lg:items-center lg:py-12 xl:py-16">
           <div>
             <Link href="/" className="inline-flex min-h-11 items-center text-sm text-paper/85 transition hover:text-goldlight"><span aria-hidden="true" className="mr-2">←</span> Back to home</Link>
             <p className="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-goldlight">Beyond the classroom</p>
             <h1 className="mt-4 font-display text-4xl font-medium leading-tight sm:text-6xl">Community<br/><span className="text-goldlight">in action.</span></h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/85 sm:text-lg">Engineering connects us to the world around us. GEA students share hands-on science, attend community events, and learn from others to find new ways to improve the academy.</p>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-paper/90 sm:text-lg lg:max-xl:max-w-[23.5rem]">Engineering connects us to the world around us. GEA students share hands-on science, attend community events, and learn from others to find new ways to improve the academy.</p>
           </div>
-          <figure className="overflow-hidden rounded-2xl bg-paper/5 ring-1 ring-paper/20">
-            <div className="relative aspect-video">
-              <Image src={junctionStemNight.photos[0].src} alt={junctionStemNight.photos[0].alt} fill priority sizes="(min-width: 1152px) 536px, (min-width: 1024px) calc((100vw - 80px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" className="object-contain" />
-            </div>
-            <figcaption className="px-5 py-4 text-sm text-paper/90">Index card boats, curious builders, and a 35-marble success at Junction STEM Night.</figcaption>
-          </figure>
         </div>
       </section>
 
