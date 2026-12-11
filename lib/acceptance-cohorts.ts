@@ -16,10 +16,12 @@ const expoTime = new Intl.DateTimeFormat("en-US", {
 });
 
 type Expo = { title: string; startsAt: string; endsAt: string; location: string };
+type WelcomeTeacher = { name: string; grades: string; portrait: string };
 type CohortDetails = {
   admissionsStartYear: number;
   expo?: Expo;
   outreachSchools?: readonly string[];
+  welcomeTeachers?: readonly WelcomeTeacher[];
   welcomeVideo?: { href: string; thumbnail: string };
   registration?: {
     dates?: string;
@@ -41,6 +43,10 @@ const academy = {
 const cohorts: Readonly<Partial<Record<number, CohortDetails>>> = {
   2031: {
     admissionsStartYear: 2026,
+    welcomeTeachers: [
+      { name: "Karen Fletcher", grades: "9–10", portrait: "/images/academy-coordinators/karen-fletcher.jpg" },
+      { name: "Dorothy Morallos", grades: "11–12", portrait: "/images/academy-coordinators/dorothy-morallos.jpg" },
+    ],
     welcomeVideo: {
       href: "https://www.youtube.com/watch?v=pfpWsu_Y534",
       thumbnail: "/images/gea-acceptance-welcome-2031.jpg",
@@ -87,6 +93,7 @@ export function getAcceptanceCohort(graduationYear: number, now = new Date()) {
       timeLabel: expoTime.formatRange(new Date(expo.startsAt), new Date(expo.endsAt)),
     } : undefined,
     outreachSchools: graduationYear === getActiveGraduationYear(now) ? details?.outreachSchools : undefined,
+    welcomeTeachers: details?.welcomeTeachers,
     welcomeVideo: details?.welcomeVideo,
     registration: details?.registration,
     links: { ...academy, districtTransferUrl: details?.districtTransferUrl ?? academy.districtTransferUrl },

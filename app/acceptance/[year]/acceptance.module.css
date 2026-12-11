@@ -170,6 +170,37 @@
 .copy { display: grid; gap: 1rem; }
 .copy h3 + p, .opportunityGrid h3 + p { margin-top: 0.45rem; }
 
+.welcome { row-gap: 1.5rem; }
+
+.welcomeTeachers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  max-width: 28rem;
+}
+
+.welcomeTeachers img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  background: #efeddf;
+}
+
+.welcomeTeachers h3 { margin-block: 0.65rem 0.2rem; }
+
+.welcomeTeachers p {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 768px) {
+  .welcome { grid-template-rows: auto 1fr; }
+  .welcome .copy { grid-area: 1 / 2 / span 2; }
+  .welcomeTeachers { grid-column: 1; }
+}
+
 .welcomeVideo {
   display: block;
   overflow: hidden;

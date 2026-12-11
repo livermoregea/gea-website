@@ -43,7 +43,7 @@ export default async function AcceptancePage({ params }: Props) {
   const graduationYear = getGraduationYear((await params).year);
   await connection();
   const cohort = getAcceptanceCohort(graduationYear);
-  const { expo, isHistorical, outreachSchools, registration, links, coordinator, freshmanSchoolYear, welcomeVideo } = cohort;
+  const { expo, isHistorical, outreachSchools, registration, links, coordinator, freshmanSchoolYear, welcomeTeachers, welcomeVideo } = cohort;
   const plan = registration?.fourYearPlan
     ? { label: "LHS four-year plan", href: registration.fourYearPlan }
     : undefined;
@@ -77,7 +77,7 @@ export default async function AcceptancePage({ params }: Props) {
       </section>
 
       <div className={`${styles.wrap} ${styles.story}`}>
-        <section id="welcome" className={styles.split} aria-labelledby="welcome-heading">
+        <section id="welcome" className={welcomeTeachers?.length ? `${styles.split} ${styles.welcome}` : styles.split} aria-labelledby="welcome-heading">
           <h2 id="welcome-heading">Welcome to the academy.</h2>
           <div className={styles.copy}>
             <p>Starting high school is a big milestone. As part of the Class of {graduationYear}, you’ll spend four years discovering new interests, challenging yourself, and building friendships with the classmates you’ll learn alongside.</p>
@@ -107,6 +107,24 @@ export default async function AcceptancePage({ params }: Props) {
               </a>
             )}
           </div>
+          {welcomeTeachers?.length ? (
+            <ul className={styles.welcomeTeachers} aria-label="Academy teachers and coordinators" role="list">
+              {welcomeTeachers.map(({ name, grades, portrait }) => (
+                <li key={portrait}>
+                  <Image
+                    src={portrait}
+                    alt=""
+                    width={640}
+                    height={800}
+                    sizes="(max-width: 767px) 45vw, 215px"
+                  />
+                  <h3>{name}</h3>
+                  <p>Grades {grades} Teacher</p>
+                  <p>Academy Coordinator</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </section>
 
         <section className={styles.opportunities} aria-labelledby="opportunities-heading">
@@ -167,7 +185,6 @@ export default async function AcceptancePage({ params }: Props) {
                 <p>The GEA team plans to visit these schools to introduce the academy and answer questions about life in GEA.</p>
                 <ul className={styles.schoolList}>
                   {outreachSchools.map(school => <li key={school}>{school}</li>)}
-                  <li>and more!</li>
                 </ul>
               </div>
             ) : !expo && (
