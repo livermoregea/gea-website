@@ -24,6 +24,7 @@ type CohortDetails = {
   welcomeTeachers?: readonly WelcomeTeacher[];
   welcomeVideo?: { href: string; thumbnail: string };
   registration?: {
+    cteCourse?: string;
     dates?: string;
     fourYearPlan?: string;
   };
@@ -64,6 +65,7 @@ const cohorts: Readonly<Partial<Record<number, CohortDetails>>> = {
       "Mendenhall Middle School",
     ],
     registration: {
+      cteCourse: "PLTW Intro to Engineering & Design A/B",
       fourYearPlan: "https://docs.google.com/document/d/15KGX4F2v5vMyK9SIpVjt-EVDJnzYq9SSbJ2IqOlsdjU/edit?usp=sharing",
     },
   },

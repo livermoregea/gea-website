@@ -199,12 +199,13 @@ export default async function AcceptancePage({ params }: Props) {
             <h2 id="registration-heading">Getting ready for August.</h2>
           </div>
           <div className={styles.copy}>
-            <p>Your school counselor can help you choose the right freshman classes for your pathway. When you email your counselor about course selection, include your student’s name in the subject line.</p>
-            {registration?.dates ? (
-              <p><strong>Registration window</strong><br />{registration.dates}</p>
-            ) : !isHistorical && (
-              <p>Ask your school counselor about your course registration window.</p>
+            {registration?.cteCourse && (
+              <p>During high school registration, you must select <strong>{registration.cteCourse}</strong> in the <strong>CTE</strong> section of the 9th-grade course selection page. Choose the other classes you’d like to take, and your school counselor will place you in the right GEA cohort classes.</p>
             )}
+            {registration?.dates && (
+              <p><strong>Registration window</strong><br />{registration.dates}</p>
+            )}
+            <p>If you have questions about course selection or registration dates, or need help, you can email your school counselor. If you email, include your student’s name in the subject line.</p>
             {plan && <a className={styles.resourceButton} href={plan.href}>View the {plan.label}</a>}
             <div>
               <h3>Coming from Granada High School?</h3>
