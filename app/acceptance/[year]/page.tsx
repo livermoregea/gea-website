@@ -109,7 +109,7 @@ export default async function AcceptancePage({ params }: Props) {
           </div>
           {welcomeTeachers?.length ? (
             <ul className={styles.welcomeTeachers} aria-label="Academy teachers and coordinators" role="list">
-              {welcomeTeachers.map(({ name, grades, portrait }) => (
+              {welcomeTeachers.map(({ name, grades, portrait, engineeringField }) => (
                 <li key={portrait}>
                   <Image
                     src={portrait}
@@ -121,6 +121,7 @@ export default async function AcceptancePage({ params }: Props) {
                   <h3>{name}</h3>
                   <p>Grades {grades} Teacher</p>
                   <p>Academy Coordinator</p>
+                  <p>Background in {engineeringField}</p>
                 </li>
               ))}
             </ul>

@@ -16,7 +16,7 @@ const expoTime = new Intl.DateTimeFormat("en-US", {
 });
 
 type Expo = { title: string; startsAt: string; endsAt: string; location: string };
-type WelcomeTeacher = { name: string; grades: string; portrait: string };
+type WelcomeTeacher = { name: string; grades: string; portrait: string; engineeringField: string };
 type CohortDetails = {
   admissionsStartYear: number;
   expo?: Expo;
@@ -45,8 +45,18 @@ const cohorts: Readonly<Partial<Record<number, CohortDetails>>> = {
   2031: {
     admissionsStartYear: 2026,
     welcomeTeachers: [
-      { name: "Karen Fletcher", grades: "9–10", portrait: "/images/academy-coordinators/karen-fletcher.jpg" },
-      { name: "Dorothy Morallos", grades: "11–12", portrait: "/images/academy-coordinators/dorothy-morallos.jpg" },
+      {
+        name: "Karen Fletcher",
+        grades: "9–10",
+        portrait: "/images/academy-coordinators/karen-fletcher.jpg",
+        engineeringField: "Aerospace Engineering",
+      },
+      {
+        name: "Dorothy Morallos",
+        grades: "11–12",
+        portrait: "/images/academy-coordinators/dorothy-morallos.jpg",
+        engineeringField: "Civil Engineering",
+      },
     ],
     welcomeVideo: {
       href: "https://www.youtube.com/watch?v=pfpWsu_Y534",
