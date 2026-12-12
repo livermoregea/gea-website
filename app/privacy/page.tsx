@@ -69,7 +69,6 @@ export default function PrivacyPage() {
               <li>Review leadership applications</li>
               <li>Contact students about interviews and application updates</li>
               <li>Maintain student and officer records for the GEA program</li>
-              <li>Help run the student Q&A forum</li>
               <li>Manage leadership photos and role information on the public site</li>
             </ul>
           </div>

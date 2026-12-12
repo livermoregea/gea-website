@@ -1,4 +1,4 @@
-export type AdminNotificationKind = "applications" | "students" | "profile-changes" | "builders" | "forum-questions" | "forum-answers";
+export type AdminNotificationKind = "applications" | "students" | "profile-changes" | "builders";
 
 const STORAGE_KEY = "gea-admin-seen-notifications";
 const NOTIFICATION_EVENT = "gea-admin-notifications-changed";
@@ -82,7 +82,6 @@ export async function loadAdminNotificationIds(supabase: ReturnType<typeof impor
   const sources = [
     ["applications", "applications", false], ["students", "student_profiles", false],
     ["profile-changes", "profile_change_requests", true], ["builders", "builder_submissions", true],
-    ["forum-questions", "qa_questions", true], ["forum-answers", "qa_answers", true],
   ] as const;
   const entries = await Promise.all(sources.filter(([kind]) => kind !== "builders" || includeBuilders).map(async ([kind, table, pending]) => {
     const ids: string[] = [];

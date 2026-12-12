@@ -15,12 +15,6 @@ export async function accountMemberships(supabase: Awaited<ReturnType<typeof cre
   return {
     isAdmin, isTeacher, isOfficer, isStudent,
     hasWorkspace: isAdmin || isTeacher || isOfficer,
-    canUseForum: isStudent || isTeacher || isAdmin || isOfficer,
     displayName: student.data?.display_username ?? teacher.data?.full_name ?? officer.data?.name ?? admin.data?.name ?? student.data?.full_name ?? null,
   };
-}
-
-export async function accountLanding(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
-  const membership = await accountMemberships(supabase, userId);
-  return membership.isStudent && !membership.hasWorkspace ? "/dashboard#qa" : "/account";
 }

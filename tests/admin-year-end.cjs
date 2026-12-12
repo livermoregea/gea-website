@@ -32,7 +32,7 @@ function notifications() {
 test('Bulk clear preserves seen items, clears every kind, and leaves future notifications unread', () => {
   const { api, events } = notifications();
   api.markAdminNotificationSeen('students', 'old');
-  const ids = { applications: ['a'], students: ['s'], 'profile-changes': ['p'], builders: ['b'], 'forum-questions': ['q'], 'forum-answers': ['r'] };
+  const ids = { applications: ['a'], students: ['s'], 'profile-changes': ['p'], builders: ['b'] };
   api.markAllAdminNotificationsSeen(ids);
   for (const [kind, values] of Object.entries(ids)) assert.equal(api.getUnreadAdminNotificationCount(kind, values), 0);
   assert.equal(api.isAdminNotificationSeen('students', 'old'), true);

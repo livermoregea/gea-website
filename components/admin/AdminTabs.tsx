@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
 import AdminApplications from "@/components/admin/AdminApplications";
-import AdminForum from "@/components/admin/AdminForum";
 import AdminSlots from "@/components/admin/AdminSlots";
 import AdminLeadership from "@/components/admin/AdminLeadership";
 import AdminStudents from "@/components/admin/AdminStudents";
@@ -42,7 +41,6 @@ const EMPTY_ALERTS: TabAlertCounts = {
   leadership: 0,
   "profile-changes": 0,
   slots: 0,
-  forum: 0,
   "teacher-invites": 0,
 };
 
@@ -69,7 +67,6 @@ export default function AdminTabs({ section = "dashboard", onSectionChange }: { 
           ...EMPTY_ALERTS,
           applications: unread("applications"), students: unread("students"),
           "profile-changes": unread("profile-changes"), builders: unread("builders"),
-          forum: unread("forum-questions") + unread("forum-answers"),
         });
         setWebsiteActive((websiteAnnouncements.data ?? []).length > 0);
       } catch { setNotificationMessage("Could not refresh notifications. Please try again."); }
@@ -104,7 +101,6 @@ export default function AdminTabs({ section = "dashboard", onSectionChange }: { 
       case "leadership": return <AdminLeadership />;
       case "profile-changes": return <AdminProfileChanges />;
       case "slots": return <AdminSlots />;
-      case "forum": return <AdminForum />;
       case "teacher-invites": return <AdminTeacherInvites />;
       default: return <AdminDashboard />;
     }

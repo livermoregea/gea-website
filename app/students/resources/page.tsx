@@ -8,12 +8,6 @@ const resources = [
     label: "Read FAQs",
   },
   {
-    title: "Q&A Hub",
-    body: "GEA forum and student questions.",
-    href: "/qa",
-    label: "Open Q&A Hub",
-  },
-  {
     title: "Academy Admissions",
     body: "Academy applications open in late November. Contact GEA with questions about the program.",
     href: "/contact",

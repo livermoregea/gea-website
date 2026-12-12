@@ -8,7 +8,6 @@ export const ADMIN_SECTIONS = [
   { key: "leadership", label: "Leadership Board", group: "Website" },
   { key: "profile-changes", label: "Profile Changes", group: "Operations" },
   { key: "slots", label: "Interview Slots", group: "Operations" },
-  { key: "forum", label: "Forum Activity", group: "Operations" },
   { key: "teacher-invites", label: "Teacher Invites", group: "Operations" },
 ] as const;
 

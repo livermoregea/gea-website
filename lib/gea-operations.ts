@@ -54,6 +54,14 @@ export type Digest = {
     week_of: string;
     items: AttentionItem[];
 };
+export function visibleWeeklyDigests(digests: Digest[]): Digest[] {
+    return digests.map(digest => ({
+        ...digest,
+        items: digest.items.filter(item =>
+            !/^forum-(question|answer):|^admin:forum-(questions|answers):/.test(item.key) &&
+            !/^\/admin-portal-x7k9\/forum(?:[/?#]|$)/.test(item.href)),
+    }));
+}
 export function taskAttention(tasks: OfficerTask[], reviewer: boolean, taskHref: string, today = schoolToday()): AttentionItem[] {
     const soon = new Date(`${today}T12:00:00Z`);
     soon.setUTCDate(soon.getUTCDate() + 7);

@@ -2,7 +2,7 @@ import { createClient } from './supabase/server';
 import { accountMemberships } from './account-landing';
 import { legacyPlanningHref, officerWorkspaceHref } from './officer-workspace-navigation';
 import { BUILDERS_ENABLED } from './site-features';
-import { taskAttention, type AttentionItem, type CalendarItem, type MeetingNotes, type AgendaItem, type EventPlan, type Blocker, type Digest } from './gea-operations';
+import { taskAttention, visibleWeeklyDigests, type AttentionItem, type CalendarItem, type MeetingNotes, type AgendaItem, type EventPlan, type Blocker, type Digest } from './gea-operations';
 import { needsTaskContribution, contributionFor, type OfficerTask, type TaskTeammate } from './peet';
 import { schoolToday, type OfficerEvent, type OfficerAttendance, type VolunteerLog, type EventSignup } from './officer-tracking';
 export async function allRows<T>(query: (from: number, to: number) => PromiseLike<{
@@ -105,8 +105,6 @@ export async function loadOperations(supabase: Awaited<ReturnType<typeof createC
         ['applications', 'applications', 'Leadership application', 'name', '/admin-portal-x7k9/applications', true],
         ['profile_change_requests', 'profile-changes', 'Profile change', 'requested_by_name', '/admin-portal-x7k9/profile-changes', true],
         ['builder_submissions', 'builders', 'Builder submission', 'title', '/admin-portal-x7k9/builders', true],
-        ['qa_questions', 'forum-questions', 'Forum question', 'asked_by_name', '/admin-portal-x7k9/forum', true],
-        ['qa_answers', 'forum-answers', 'Forum answer', 'answered_by_name', '/admin-portal-x7k9/forum', true],
         ['student_profiles', 'students', 'New student', 'full_name', '/admin-portal-x7k9/students', false],
     ] as const;
     if (staff) {
@@ -144,6 +142,6 @@ export async function loadOperations(supabase: Awaited<ReturnType<typeof createC
             }
         }
     }
-    return { workspaceHref, userId, membership, reviewer, canMeetings, taskHref, tasks, events, attendance, logs, signups, people, notes, agenda, plans, blockers, clarificationTaskIds, readKeys: reads.map(r => r.notification_key), digestEnabled: Boolean(prefs.data?.enabled), digests, attention, calendar: calendar.sort((a, b) => a.start.localeCompare(b.start)) };
+    return { workspaceHref, userId, membership, reviewer, canMeetings, taskHref, tasks, events, attendance, logs, signups, people, notes, agenda, plans, blockers, clarificationTaskIds, readKeys: reads.map(r => r.notification_key), digestEnabled: Boolean(prefs.data?.enabled), digests: visibleWeeklyDigests(digests), attention, calendar: calendar.sort((a, b) => a.start.localeCompare(b.start)) };
 }
 export type OperationsData = Awaited<ReturnType<typeof loadOperations>>;

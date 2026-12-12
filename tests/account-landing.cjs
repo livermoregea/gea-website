@@ -2,41 +2,47 @@ const {test}=require('node:test');const assert=require('node:assert/strict');con
 function load(file,modules={}){
  const exports={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,require:name=>{assert.ok(modules[name],name);return modules[name];}});return exports;
 }
-const {accountLanding}=load('lib/account-landing.ts');
 function client(roles={},signedIn=true){return {
  auth:{getUser:async()=>({data:{user:signedIn?{id:'current-user'}:null}})},
  from:table=>({select:()=>({eq:(column,id)=>{assert.equal(id,'current-user');assert.equal(column,table==='officer_profiles'?'id':'auth_user_id');return {maybeSingle:async()=>({data:roles[table]?(typeof roles[table]==='object'?roles[table]:{id:'membership'}):null,error:roles.missing===table?{code:'42P01'}:null})};}})}),
 };}
-for(const [name,roles,path] of [
- ['admin who is also an officer',{admins:true,officer_profiles:true,student_profiles:true},'/account'],
- ['super admin with officer membership',{super_admins:true,officer_profiles:true},'/account'],
- ['teacher automatically enrolled as super admin',{admins:true,super_admins:true,teacher_profiles:true,officer_profiles:true},'/account'],
- ['student officer',{student_profiles:true,officer_profiles:true},'/account'],
- ['officer without a student profile',{officer_profiles:true},'/account'],
- ['teacher with designated officer access',{teacher_profiles:true,officer_profiles:true},'/account'],
- ['ordinary teacher',{teacher_profiles:true},'/account'],
- ['ordinary student',{student_profiles:true},'/dashboard#qa'],
- ['teacher before officer migration',{teacher_profiles:true,missing:'officer_profiles'},'/account'],
- ['disabled officer with a student profile',{officer_profiles:{id:'membership',access_enabled:false},student_profiles:true},'/dashboard#qa'],
- ['disabled officer without other membership',{officer_profiles:{id:'membership',access_enabled:false}},'/account'],
- ['account with no assigned profile',{},'/account'],
-])test('Landing route: '+name,async()=>assert.equal(await accountLanding(client(roles),'current-user'),path));
-test('Post-sign-in resolver rejects anonymous sessions and routes authenticated officers using server membership',async()=>{
+test('Post-sign-in resolver rejects anonymous sessions and opens GEA One for signed-in accounts',async()=>{
  let supabase=client({},false);
  const page=load('app/account/redirect/page.tsx',{
  'next/navigation':{redirect:path=>{throw new Error('redirect:'+path);}},
  '@/lib/supabase/server':{createClient:async()=>supabase},
  '@/lib/supabase/config':{hasSupabaseConfig:()=>true},
- '@/lib/account-landing':{accountLanding},
  }).default;
  await assert.rejects(page(),/redirect:\/login/);
  supabase=client({officer_profiles:true,student_profiles:true});await assert.rejects(page(),/redirect:\/account$/);
- supabase=client({officer_profiles:true,admins:true});await assert.rejects(page(),/redirect:\/account$/);
+ supabase=client({student_profiles:true});await assert.rejects(page(),/redirect:\/account$/);
 });
 
 const React=require('react');
 const {renderToStaticMarkup}=require('react-dom/server');
 const {accountMemberships}=load('lib/account-landing.ts');
+// Landing is common across roles. Exercise the former landing matrix at the
+// membership boundary where workspace authorization is now decided.
+const enabled = { id: 'membership', access_enabled: true };
+const disabled = { id: 'membership', access_enabled: false };
+for (const [name, roles, flags] of [
+ ['admin officer and student', {admins:true,officer_profiles:enabled,student_profiles:true}, [true,false,true,true]],
+ ['super-admin officer', {super_admins:true,officer_profiles:enabled}, [true,false,true,false]],
+ ['teacher super-admin officer', {admins:true,super_admins:true,teacher_profiles:true,officer_profiles:enabled}, [true,true,true,false]],
+ ['student officer', {student_profiles:true,officer_profiles:enabled}, [false,false,true,true]],
+ ['officer without student membership', {officer_profiles:enabled}, [false,false,true,false]],
+ ['teacher officer', {teacher_profiles:true,officer_profiles:enabled}, [false,true,true,false]],
+ ['teacher', {teacher_profiles:true}, [false,true,false,false]],
+ ['student', {student_profiles:true}, [false,false,false,true]],
+ ['teacher before officer schema exists', {teacher_profiles:true,missing:'officer_profiles'}, [false,true,false,false]],
+ ['student with disabled officer access', {officer_profiles:disabled,student_profiles:true}, [false,false,false,true]],
+ ['disabled officer', {officer_profiles:disabled}, [false,false,false,false]],
+ ['unassigned account', {}, [false,false,false,false]],
+]) test('Current GEA One membership: '+name, async()=>{
+ const entry=await accountMemberships(client(roles),'current-user');
+ assert.deepEqual([entry.isAdmin,entry.isTeacher,entry.isOfficer,entry.isStudent],flags);
+ assert.equal(entry.hasWorkspace,flags.slice(0,3).some(Boolean));
+});
 function accountHome(supabase){return load('app/account/page.tsx',{
  'react/jsx-runtime':require('react/jsx-runtime'),
  './home.module.css':{default:new Proxy({},{get:(_,key)=>String(key)})},
@@ -49,18 +55,20 @@ function accountHome(supabase){return load('app/account/page.tsx',{
  '@/lib/supabase/config':{hasSupabaseConfig:()=>true},
  }).default({searchParams:Promise.resolve({})});}
 for(const [name,roles,expected,hidden] of [
- ['officer',{officer_profiles:true},['/dashboard#qa','/officerboard','/profile'],['/admin-portal-x7k9','/teacher']],
- ['teacher',{teacher_profiles:true},['/dashboard#qa','/admin-portal-x7k9','/profile'],['/officerboard','/teacher']],
- ['teacher with admin and officer access',{teacher_profiles:true,admins:true,officer_profiles:true},['/dashboard#qa','/admin-portal-x7k9','/profile'],['/teacher','/officerboard']],
- ['disabled officer',{officer_profiles:{id:'membership',access_enabled:false}},['/dashboard#qa','/profile'],['/officerboard','/admin-portal-x7k9','/teacher']],
+ ['officer',{officer_profiles:true},['/leadership','/officerboard','/profile'],['/admin-portal-x7k9','/teacher']],
+ ['teacher',{teacher_profiles:true},['/leadership','/admin-portal-x7k9','/profile'],['/officerboard','/teacher']],
+ ['teacher with admin and officer access',{teacher_profiles:true,admins:true,officer_profiles:true},['/leadership','/admin-portal-x7k9','/profile'],['/teacher','/officerboard']],
+ ['disabled officer',{officer_profiles:{id:'membership',access_enabled:false}},['/leadership','/profile'],['/officerboard','/admin-portal-x7k9','/teacher']],
 ])test('GEA One home shows only authorized workspace shortcuts: '+name,async()=>{
  const html=renderToStaticMarkup(await accountHome(client(roles)));
  assert.match(html,/Good morning/);
  for(const href of expected)assert.ok(html.includes(`href="${href}"`),href);
  for(const href of hidden)assert.ok(!html.includes(`href="${href}"`),href);
 });
-test('GEA One home sends regular students directly to the forum and anonymous visitors to sign-in',async()=>{
- await assert.rejects(accountHome(client({student_profiles:true})),/redirect:\/dashboard#qa/);
+test('GEA One home links students to leadership applications and sends anonymous visitors to sign-in',async()=>{
+ const html=renderToStaticMarkup(await accountHome(client({student_profiles:true})));
+ assert.match(html,/href="\/leadership"/);
+ assert.doesNotMatch(html,/Community forum|\/dashboard/);
  await assert.rejects(accountHome(client({},false)),/redirect:\/login/);
 });
 

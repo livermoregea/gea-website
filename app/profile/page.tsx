@@ -64,7 +64,7 @@ export default async function ProfilePage() {
       <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Profile</p>
       <h1 className="mt-4 font-display text-2xl font-medium text-forest">Your GEA One account</h1>
       <p className="mt-3 text-sm text-graphite/80">
-        GEA One connects your Q&amp;A, leadership, and staff access.
+        Review your profile details and request updates to your account.
       </p>
 
       <Link href="/account/redirect" className="mt-4 inline-flex min-h-11 items-center text-sm text-forest underline underline-offset-4">Back to GEA One home</Link>
@@ -95,10 +95,10 @@ export default async function ProfilePage() {
               Request Changes
             </Link>
             <Link
-              href="/dashboard"
+              href="/account"
               className="inline-flex min-h-11 items-center rounded-sm border border-forest/15 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-forest"
             >
-              Go to Dashboard
+              Go to GEA One
             </Link>
           </div>
           {latestRequest ? (

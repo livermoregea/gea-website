@@ -41,7 +41,7 @@ settings on your hosting provider for production:
 
 - `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` — from Supabase.
 - `SUPABASE_SERVICE_ROLE_KEY` — **server only**, used by trusted server operations
-  including account administration, signup/invites, and verified forum overrides.
+  including account administration, signup, and staff invitations.
   Never reference this in a `"use client"` file.
 - `NEXT_PUBLIC_SITE_URL` — your deployed domain (or `http://localhost:3000` locally). Used to
   build the interview booking link.
@@ -54,8 +54,7 @@ domains — **double check this matches your students' real email domain** and u
 
 ## 4. Add your first admin account
 
-Applications and Q&A moderation are gated behind an `admins` table, keyed to a real Supabase Auth
-user:
+Application administration is gated behind an `admins` table, keyed to a real Supabase Auth user:
 
 1. In Supabase, go to **Authentication > Users > Add user** and create an account with your email
    and a password (turn off "auto confirm" only if you want to verify email first).
@@ -68,11 +67,12 @@ user:
 
 ## 5. Student and staff access
 
-Students create GEA One accounts at `/login` with their district email and student
-ID. Existing accounts keep their credentials. Regular students land in the forum;
-officers, teachers, and admins land at GEA One home. Teachers join through private
-invites. Officer memberships and reviewer permissions are managed separately from
-ordinary student access; see [officer setup and permissions](docs/officerboard.md).
+Students can create a GEA One account at `/login` with their district email and student
+ID. An account can link a leadership application to a student profile. The Q&A and
+leadership application form are open to visitors. Signed-in users land at GEA One home,
+and volunteer sign-in returns to the volunteer page. Teachers join through private invites.
+Officer memberships and reviewer permissions are managed separately from ordinary
+student access. See [officer setup and permissions](docs/officerboard.md).
 
 ## 6. Fill the President seat (and any other seat)
 
@@ -123,38 +123,8 @@ URL so interview links in emails point to the live site.
   used to browse other applicants' data.
 - The leadership page lets signed-in students read their own application rows so they can check
   the live status that admins set in the portal.
-- `SUPABASE_SERVICE_ROLE_KEY` must stay server-side only. Trusted account and
-  moderation operations use it through server routes; it must never enter the browser.
-
-### Verified admin forum overrides
-
-Before deploying this feature to an existing Supabase project, run
-[`supabase/forum_admin_overrides.sql`](supabase/forum_admin_overrides.sql) in the SQL editor.
-Fresh installations include it in `supabase/schema.sql`. The server also needs
-`SUPABASE_SERVICE_ROLE_KEY`; never expose this key to the browser.
-
-When a post or comment hits a content filter, signed-in admins can choose **Review
-admin override**. They must review the exact content, enter a reason of 10–500
-characters, re-enter their own admin password, and explicitly confirm publication.
-Each submission requires fresh verification. Passwordless accounts cannot use this
-flow until they have an account password. Verification is limited to five attempts
-per admin per 15 minutes, including successful attempts.
-
-The server checks the authenticated user's membership in `admins` and verifies the
-password with Supabase Auth. Only the server's service role can call the publishing
-RPC, which rechecks membership, publishes as that admin, and writes an audit record
-atomically. No bypass permission is saved on the user or post. Admins can read
-`forum_override_audit`; browser clients cannot insert, change, or delete audit rows.
-The record retains the content, reason, author, target ID, and timestamp. Normal
-voting/reporting/moderation can update metadata on verified posts, but changing
-flagged content requires verification again.
-
-Checks:
-
-- `node --test tests/forum-override-route.cjs`
-- `psql -v ON_ERROR_STOP=1 -f tests/forum-admin-overrides.sql` against a disposable,
-  empty PostgreSQL database only (the fixtures run inside a rolled-back transaction).
-- `npm run build`
+- `SUPABASE_SERVICE_ROLE_KEY` must stay server-side only. Trusted account
+  operations use it through server routes; it must never enter the browser.
 
 ### GEA Builders
 

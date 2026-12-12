@@ -239,7 +239,7 @@ export default function StudentAuthForm({ redirectTo, initialMode = "signin" }: 
               value={signupUsername}
               onChange={(e) => setSignupUsername(e.target.value)}
               className="mt-2 w-full rounded-sm border border-forest/65 bg-paper px-4 py-3 text-base outline-none focus:border-gold"
-              placeholder="The name you want shown publicly"
+              placeholder="Choose a username"
             />
           </div>
 

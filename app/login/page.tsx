@@ -5,9 +5,8 @@ import { redirect } from "next/navigation";
 import StudentAuthForm from "@/components/StudentAuthForm";
 import { createClient } from "@/lib/supabase/server";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
-import { accountLanding } from "@/lib/account-landing";
 
-export const metadata: Metadata = { title: "GEA One · Sign in", description: "One account for your GEA community, profile, and school tools." };
+export const metadata: Metadata = { title: "GEA One · Sign in", description: "Sign in to GEA One for leadership applications or to open your staff or officer workspace." };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ mode?: string; next?: string; discord?: string }> }) {
   const { mode, next, discord } = await searchParams;
@@ -22,7 +21,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     } = await supabase.auth.getUser();
 
     if (user) {
-      redirect(destination ?? await accountLanding(supabase, user.id));
+      redirect(destination ?? "/account");
     }
   }
 
@@ -35,6 +34,15 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </h1>
         <div id="student-account" className="mt-6 scroll-mt-28">
           {discord && <p role="status" className="mb-4 text-sm text-graphite">{discord === 'officer-sign-in' ? 'Discord connections are for active officers only. Sign in with your GEA One account first, then connect Discord from Account Home.' : discord === 'identity-already-linked' ? 'This Discord identity is already linked. Sign in to the GEA One account you originally connected, then check your Discord connection from Account Home.' : 'Discord sign-in could not finish. Sign in with your existing GEA One account and connect Discord from Account Home, or contact an advisor if Discord setup is incomplete.'}</p>}
+          <p className="mb-5 rounded-sm bg-forest/[0.04] px-4 py-3 text-sm leading-relaxed text-graphite">
+            {destination
+              ? "Use a student GEA One account to sign up for a GEA volunteer event."
+              : "Create a student GEA One account if you want to link a leadership application to your profile."}{" "}
+            You can browse the site, read the{" "}
+            <Link href="/qa" className="text-forest underline underline-offset-4">Q&amp;A</Link>, and apply for a{" "}
+            <Link href="/leadership" className="text-forest underline underline-offset-4">leadership role</Link>{" "}
+            without creating an account.
+          </p>
           {demoMode
             ? <p className="text-center text-sm text-graphite/80">Sign-in is unavailable in this preview.</p>
             : <StudentAuthForm key={initialMode} redirectTo={destination ?? "/account/redirect"} initialMode={initialMode} />}
