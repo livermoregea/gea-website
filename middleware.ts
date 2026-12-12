@@ -44,7 +44,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.rewrite(unavailable, { status: 404, headers: { "X-Robots-Tag": "noindex" } });
   }
 
-  if (!hasSupabaseConfig() || !hasSupabaseSessionCookie(request.cookies.getAll().map(({ name }) => name))) {
+  if (pathname === "/" || !hasSupabaseConfig() || !hasSupabaseSessionCookie(request.cookies.getAll().map(({ name }) => name))) {
     return NextResponse.next();
   }
 

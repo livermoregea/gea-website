@@ -174,7 +174,7 @@ export default function Nav() {
                   {accountOpen && (
                     <div id="account-links" className="absolute right-0 top-full z-50 mt-2 w-56 rounded-sm border border-forest/10 bg-paper p-2 shadow-lg shadow-forest/10">
                       <Link
-                        href="/account/redirect"
+                        href="/account"
                         prefetch={false}
                         onClick={() => setAccountOpen(false)}
                         className="flex min-h-11 items-center rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] text-forestdeep transition hover:bg-forest/[0.06]"
@@ -237,7 +237,7 @@ export default function Nav() {
             {isSignedIn ? (
               <>
                 <Link
-                  href="/account/redirect"
+                  href="/account"
                   prefetch={false}
                   onClick={() => setOpen(false)}
                   className="flex min-h-11 items-center justify-start rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] text-forestdeep transition hover:bg-forest/[0.06]"

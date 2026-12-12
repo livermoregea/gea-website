@@ -18,14 +18,17 @@ export default async function AccountHomePage({ searchParams }: { searchParams: 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  const membership = await accountMemberships(supabase, user.id);
-  const { discord } = await searchParams;
   const identityLinked = hasDiscordIdentity(user);
   const discordIdentity = user.identities?.find((identity: { provider: string }) => identity.provider === 'discord');
-  const { data: discordProfile } = membership.isOfficer
-    ? await supabase.from('officer_profiles').select('discord_id').eq('id', user.id).maybeSingle()
-    : { data: null };
-  const commandsReady = identityLinked && !!discordProfile?.discord_id && discordProfile.discord_id === discordIdentity?.identity_data?.sub;
+  const [membership, { discord }, { data: discordProfile }] = await Promise.all([
+    accountMemberships(supabase, user.id),
+    searchParams,
+    identityLinked
+      ? supabase.from('officer_profiles').select('discord_id').eq('id', user.id).maybeSingle()
+      : Promise.resolve({ data: null }),
+  ]);
+  const commandsReady = membership.isOfficer && identityLinked && !!discordProfile?.discord_id &&
+    discordProfile.discord_id === discordIdentity?.identity_data?.sub;
 
   const staff = membership.isAdmin || membership.isTeacher;
   const destinations = [

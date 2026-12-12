@@ -90,7 +90,7 @@ test('Volunteer sign-in returns to volunteering and accepts no external redirect
  const volunteer=await Login({searchParams:Promise.resolve({next:'/volunteer'})});
  assert.equal(nodes(volunteer,n=>n.type==='student-auth')[0].props.redirectTo,'/volunteer');
  const external=await Login({searchParams:Promise.resolve({next:'https://outside.example'})});
- assert.equal(nodes(external,n=>n.type==='student-auth')[0].props.redirectTo,'/account/redirect');
+ assert.equal(nodes(external,n=>n.type==='student-auth')[0].props.redirectTo,'/account');
 });
 
 test('The shared audience checkbox defaults to leadership only and restores saved public settings when editing',()=>{

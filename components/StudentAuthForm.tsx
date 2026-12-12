@@ -50,7 +50,7 @@ export default function StudentAuthForm({ redirectTo, initialMode = "signin" }: 
 
     setLoading(true);
     const supabase = createClient();
-    const { error: signInError } = await supabase.auth.signInWithPassword({
+    const { data, error: signInError } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
@@ -61,10 +61,7 @@ export default function StudentAuthForm({ redirectTo, initialMode = "signin" }: 
       return;
     }
 
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) {
+    if (!data.user) {
       setLoginError("We signed you in, but couldn't resolve your GEA One account.");
       setLoading(false);
       return;

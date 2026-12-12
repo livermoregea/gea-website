@@ -67,7 +67,7 @@ export default async function ProfilePage() {
         Review your profile details and request updates to your account.
       </p>
 
-      <Link href="/account/redirect" className="mt-4 inline-flex min-h-11 items-center text-sm text-forest underline underline-offset-4">Back to GEA One home</Link>
+      <Link href="/account" className="mt-4 inline-flex min-h-11 items-center text-sm text-forest underline underline-offset-4">Back to GEA One home</Link>
       <div className="dim-divider my-8" />
 
       {officerProfile && officerProfile.access_enabled !== false && <Link href="/officerboard" className="mb-6 inline-flex min-h-11 items-center rounded-xl bg-[#064e3b] px-5 py-3 text-sm font-semibold text-white hover:bg-forestdeep">

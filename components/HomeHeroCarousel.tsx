@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import hero640 from "@/public/images/activities/senior-capstone-1-hero-640.webp";
+import hero1280 from "@/public/images/activities/senior-capstone-1-hero-1280.webp";
+import hero1600 from "@/public/images/activities/senior-capstone-1-hero-1600.webp";
 import { seniorCapstone, residentialPlanning, downtownArchitecture, junctionStemNight } from "@/lib/academy-photos";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -54,20 +57,41 @@ export default function HomeHeroCarousel({ className = "" }: { className?: strin
   return (
     <div className={`absolute inset-0 z-0 h-full w-full ${className}`} role="region" aria-roledescription="carousel" aria-label="GEA photographs">
       <div className="absolute inset-0 overflow-hidden">
-        {Array.from(visible, index => index !== null && (
-          <Image
-            key={slides[index].src}
-            src={slides[index].src}
-            alt={slides[index].alt}
-            fill
-            priority={index === 0 && !initialReady}
-            loading={index === 0 && !initialReady ? undefined : "eager"}
-            sizes="100vw"
-            className={`object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${active === index ? "opacity-100" : "opacity-0"}`}
-            aria-hidden={active !== index}
-            onLoad={() => imageReady(index)}
-          />
-        ))}
+        {Array.from(visible, index => {
+          if (index === null) return null;
+          const slide = slides[index];
+          const className = `object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${active === index ? "opacity-100" : "opacity-0"}`;
+          if (index === 0) {
+            return (
+              // The first slide has responsive WebP sizes built ahead of time.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={slide.src}
+                src={hero1280.src}
+                srcSet={`${hero640.src} 640w, ${hero1280.src} 1280w, ${hero1600.src} 1600w`}
+                alt={slide.alt}
+                sizes="100vw"
+                fetchPriority={initialReady ? "auto" : "high"}
+                className={`absolute inset-0 h-full w-full ${className}`}
+                aria-hidden={active !== index}
+                onLoad={() => imageReady(index)}
+              />
+            );
+          }
+          return (
+            <Image
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              loading="eager"
+              sizes="100vw"
+              className={className}
+              aria-hidden={active !== index}
+              onLoad={() => imageReady(index)}
+            />
+          );
+        })}
       </div>
       <div aria-hidden="true" className="absolute inset-0 z-10 bg-gradient-to-r from-[#0B2418]/95 via-[#0B2418]/65 to-[#0B2418]/10" />
       <div aria-hidden="true" className="absolute inset-0 z-10 bg-gradient-to-t from-[#0B2418]/70 via-transparent to-black/20" />

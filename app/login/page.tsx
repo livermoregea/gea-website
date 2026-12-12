@@ -45,7 +45,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </p>
           {demoMode
             ? <p className="text-center text-sm text-graphite/80">Sign-in is unavailable in this preview.</p>
-            : <StudentAuthForm key={initialMode} redirectTo={destination ?? "/account/redirect"} initialMode={initialMode} />}
+            : <StudentAuthForm key={initialMode} redirectTo={destination ?? "/account"} initialMode={initialMode} />}
         </div>
         {!demoMode && <p className="mt-5 text-sm text-graphite/75">Officers can connect Discord from Account Home after signing in with their GEA One account.</p>}
         <div className="mt-5 text-center"><Link href="/contact" className="inline-flex min-h-11 items-center text-sm text-forest underline underline-offset-4">Need help signing in?</Link></div>

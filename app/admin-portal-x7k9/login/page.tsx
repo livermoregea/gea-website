@@ -18,7 +18,7 @@ export default function AdminLoginPage() {
           : "Keep this page private. Use your GEA One account with assigned teacher or officer access."}
       </p>
       <div className="dim-divider my-8" />
-      <LoginForm redirectTo="/account/redirect" disabled={demoMode} />
+      <LoginForm redirectTo="/account" disabled={demoMode} />
     </div>
   );
 }

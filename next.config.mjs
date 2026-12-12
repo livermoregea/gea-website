@@ -12,7 +12,10 @@ const nextConfig = {
     return [{ source: "/acceptance:year(\\d{4})", destination: "/acceptance/:year" }];
   },
   async redirects() {
-    return [{ source: "/applications", destination: "/apply", permanent: true }];
+    return [
+      { source: "/applications", destination: "/apply", permanent: true },
+      { source: "/admin-portal-x7k9/forum", destination: "/admin-portal-x7k9", permanent: false },
+    ];
   },
 };
 export default nextConfig;
