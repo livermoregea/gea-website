@@ -29,7 +29,7 @@ export default async function TeacherPage() {
   const [{ data: teacherProfile }, { data: adminProfile }] = await Promise.all([
     supabase
       .from("teacher_profiles")
-      .select("full_name, school_email")
+      .select("full_name")
       .eq("auth_user_id", user.id)
       .maybeSingle(),
     supabase.from("admins").select("name").eq("auth_user_id", user.id).maybeSingle(),
@@ -65,14 +65,12 @@ export default async function TeacherPage() {
   }
 
   const displayName = teacherProfile?.full_name ?? adminProfile?.name ?? user.email ?? "Teacher";
-  const schoolEmail = teacherProfile?.school_email ?? user.email ?? "";
 
   return (
     <StaffPortal
       title="Teacher Portal"
       accessLabel={isAdmin ? "Admin" : "Teacher"}
       displayName={displayName}
-      schoolEmail={schoolEmail}
       userId={user.id}
     />
   );

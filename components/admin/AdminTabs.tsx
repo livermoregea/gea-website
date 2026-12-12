@@ -1,16 +1,15 @@
 "use client";
 
 import controls from "@/components/workspace-controls.module.css";
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import navigationStyles from "./admin-navigation.module.css";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
+import dynamic from "next/dynamic";
 import AdminDashboard from "@/components/admin/AdminDashboard";
 import { BUILDERS_ENABLED } from "@/lib/site-features";
-import { ADMIN_SECTIONS, type AdminSectionKey } from "@/components/admin/admin-sections";
+import { ADMIN_GROUPS, ADMIN_SECTIONS, adminHref, type AdminSectionKey } from "@/components/admin/admin-sections";
 import {
   getUnreadAdminNotificationCount,
   hydrateAdminNotifications,
@@ -47,12 +46,30 @@ const EMPTY_ALERTS: TabAlertCounts = {
   "teacher-invites": 0,
 };
 
-export default function AdminTabs({ section = "dashboard", onSectionChange }: { section?: AdminSectionKey; onSectionChange?: (section: AdminSectionKey) => void }) {
-  const router = useRouter();
+const shortcuts = [
+  { key: "applications", label: "Review applications" },
+  { key: "students", label: "Find a student" },
+  { key: "profile-changes", label: "Review profile requests" },
+  { key: "website", label: "Post an announcement" },
+] as const;
+
+export default function AdminTabs({
+  section = "dashboard", onSectionChange, canUseBuilders = true,
+}: {
+  section?: AdminSectionKey;
+  onSectionChange?: (section: AdminSectionKey) => void;
+  canUseBuilders?: boolean;
+}) {
   const [alertCounts, setAlertCounts] = useState<TabAlertCounts>(EMPTY_ALERTS);
   const [clearing, setClearing] = useState(false);
   const [notificationMessage, setNotificationMessage] = useState<string | null>(null);
   const [websiteActive, setWebsiteActive] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuId = useId();
+  const includeBuilders = BUILDERS_ENABLED && canUseBuilders;
+  const visibleSections = ADMIN_SECTIONS.filter(item => item.key !== "builders" || includeBuilders);
+  const SectionHeading = onSectionChange ? "h2" : "h1";
+  const unreadTotal = visibleSections.reduce((total, item) => total + alertCounts[item.key], 0);
   const activeSection = ADMIN_SECTIONS.find((item) => item.key === section) ?? ADMIN_SECTIONS[0];
 
   useEffect(() => {
@@ -62,7 +79,7 @@ export default function AdminTabs({ section = "dashboard", onSectionChange }: { 
       try {
         await hydrateAdminNotifications();
         const [ids, websiteAnnouncements] = await Promise.all([
-          loadAdminNotificationIds(supabase, BUILDERS_ENABLED),
+          loadAdminNotificationIds(supabase, includeBuilders),
           supabase.from("website_announcements").select("id").eq("is_enabled", true),
         ]);
         const unread = (kind: Parameters<typeof getUnreadAdminNotificationCount>[0]) => getUnreadAdminNotificationCount(kind, ids[kind] ?? []);
@@ -80,18 +97,41 @@ export default function AdminTabs({ section = "dashboard", onSectionChange }: { 
     window.addEventListener("focus", loadAlerts);
     const unsubscribe = subscribeToAdminNotifications(loadAlerts);
     return () => { unsubscribe(); window.removeEventListener("gea-notification-save-failed", failed); window.removeEventListener("focus", loadAlerts); };
-  }, []);
+  }, [includeBuilders]);
 
   async function clearNotifications() {
     setClearing(true);
     setNotificationMessage(null);
     try {
-      const ids = await loadAdminNotificationIds(createClient(), BUILDERS_ENABLED);
+      const ids = await loadAdminNotificationIds(createClient(), includeBuilders);
       if (!await markAllAdminNotificationsSeen(ids)) throw new Error("Could not save notification read status. Please try again.");
       setNotificationMessage("All new notifications marked read across your devices. Pending items still need review.");
     } catch (error) {
       setNotificationMessage(error instanceof Error ? error.message : "Could not clear notifications.");
     } finally { setClearing(false); }
+  }
+
+  function sectionLink(key: AdminSectionKey, contents: ReactNode, className: string, current = false) {
+    const selected = current && section === key ? "page" : undefined;
+    if (!onSectionChange) {
+      return <Link href={adminHref(key)} prefetch={false} onNavigate={event => {
+        if (!window.dispatchEvent(new Event("gea:before-navigation", { cancelable: true }))) {
+          event.preventDefault();
+          return;
+        }
+        setMenuOpen(false);
+      }} aria-current={selected} className={className}>{contents}</Link>;
+    }
+
+    return <button type="button" onClick={() => {
+      if (!window.dispatchEvent(new Event("gea:before-navigation", { cancelable: true }))) return;
+      setMenuOpen(false);
+      onSectionChange(key);
+    }} aria-current={selected} className={className}>{contents}</button>;
+  }
+
+  function unreadLabel(count: number) {
+    return count > 0 && <span className={navigationStyles.count}>{count} new</span>;
   }
 
   function renderSection() {
@@ -105,36 +145,66 @@ export default function AdminTabs({ section = "dashboard", onSectionChange }: { 
       case "profile-changes": return <AdminProfileChanges />;
       case "slots": return <AdminSlots />;
       case "teacher-invites": return <AdminTeacherInvites />;
-      default: return <AdminDashboard />;
+      default: return <AdminDashboard shortcuts={
+        <>
+          {shortcuts.map(({ key, label }) => (
+            <div key={key}>
+              {sectionLink(key, <><strong>{label}</strong>{unreadLabel(alertCounts[key])}</>, navigationStyles.shortcut)}
+            </div>
+          ))}
+        </>
+      } />;
     }
   }
 
   return (
-    <div className="space-y-5">
-      <label className={navigationStyles.mobileSelect}>Administration section
-        <select value={section} onChange={event => {
-          if (!window.dispatchEvent(new Event("gea:before-navigation", { cancelable: true }))) return;
-          const key = event.target.value as AdminSectionKey;
-          if (onSectionChange) onSectionChange(key);
-          else router.push(key === "dashboard" ? "/admin-portal-x7k9" : `/admin-portal-x7k9/${key}`);
-        }}>
-          {(["Workspace", "Website", "Operations"] as const).map(group => <optgroup key={group} label={group}>{ADMIN_SECTIONS.filter(item => item.group === group && (item.key !== "builders" || BUILDERS_ENABLED)).map(item => <option key={item.key} value={item.key}>{item.label}{alertCounts[item.key] ? ` (${alertCounts[item.key]} new)` : ""}</option>)}</optgroup>)}
-        </select>
-      </label>
-      <nav className={navigationStyles.navigation} aria-label="Admin sections">
-        {ADMIN_SECTIONS.filter(item => item.key !== "builders" || BUILDERS_ENABLED).map(item => {
-          const contents = <>{item.label}{item.key === "website" && websiteActive && <span className={navigationStyles.activeBanner} aria-label="Website announcement active" />}{alertCounts[item.key] > 0 && <span className={navigationStyles.count}>{alertCounts[item.key]}<span className="sr-only"> new items</span></span>}</>;
-          return onSectionChange ? <button key={item.key} onClick={() => onSectionChange(item.key)} aria-current={section === item.key ? "page" : undefined} className={controls.control}>{contents}</button> : <Link key={item.key} href={item.key === "dashboard" ? "/admin-portal-x7k9" : `/admin-portal-x7k9/${item.key}`} aria-current={section === item.key ? "page" : undefined}>{contents}</Link>;
-        })}
-      </nav>
+    <div className={navigationStyles.layout}>
+      <aside className={navigationStyles.sidebar}>
+        <button
+          type="button"
+          className={navigationStyles.menuToggle}
+          aria-expanded={menuOpen}
+          aria-controls={menuId}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span>Administration tools</span>
+          <span aria-hidden="true">{menuOpen ? "−" : "+"}</span>
+        </button>
+        <nav id={menuId} className={navigationStyles.navigation} data-open={menuOpen} aria-label="Administration tools">
+          {ADMIN_GROUPS.map(group => {
+            const items = visibleSections.filter(item => item.group === group);
+            return (
+              <div key={group} className={navigationStyles.group}>
+                {group !== "Overview" && <p className={navigationStyles.groupLabel}>{group}</p>}
+                <ul>
+                  {items.map(({ key, label }) => (
+                    <li key={key}>
+                      {sectionLink(key, <>
+                        <span>{label}</span>
+                        {key === "website" && websiteActive && <span className={navigationStyles.count}>Live</span>}
+                        {unreadLabel(alertCounts[key])}
+                      </>, navigationStyles.navLink, true)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </nav>
+      </aside>
 
-      <div className="min-w-0">
-        <div className={navigationStyles.sectionHeader}>
-          <h2>{activeSection.label}</h2>
-          <button type="button" onClick={clearNotifications} disabled={clearing || !hasSupabaseConfig()} className={`${controls.control} ${navigationStyles.textAction}`}>
-            {clearing ? "Marking read…" : "Mark all updates read"}
-          </button>
-        </div>
+      <div className={navigationStyles.content}>
+        <header className={navigationStyles.sectionHeader}>
+          <div>
+            <SectionHeading>{activeSection.label}</SectionHeading>
+            <p>{activeSection.description}</p>
+          </div>
+          {section === "dashboard" && unreadTotal > 0 && (
+            <button type="button" onClick={clearNotifications} disabled={clearing} className={controls.action}>
+              {clearing ? "Marking read…" : `Mark ${unreadTotal} updates read`}
+            </button>
+          )}
+        </header>
         {notificationMessage && <p role="status" className="mb-4 text-sm text-graphite/80">{notificationMessage}</p>}
         {renderSection()}
       </div>

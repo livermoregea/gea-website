@@ -18,7 +18,7 @@ export default async function AdminOfficersPage(props: { searchParams?: Promise<
   const membership = await accountMemberships(supabase, user.id);
   if (!membership.isAdmin && !membership.isTeacher) redirect(membership.isOfficer ? "/officerboard" : "/account");
   if (!membership.isOfficer) return <PageNotice title="Officer access required"><p>Your account does not have active officer access.</p></PageNotice>;
-  return <StaffPortal title="GEA One workspace" accessLabel={membership.isAdmin ? "Admin" : "Teacher"} displayName={membership.displayName ?? "Staff"} schoolEmail={user.email ?? ""} userId={user.id} workspace="officers">
+  return <StaffPortal title="GEA One workspace" accessLabel={membership.isAdmin ? "Admin" : "Teacher"} displayName={membership.displayName ?? "Staff"} userId={user.id} hasOfficerAccess={membership.isOfficer} workspace="officers">
     <OfficerWorkspace embedded search={search} />
   </StaffPortal>;
 }

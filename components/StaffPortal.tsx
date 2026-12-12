@@ -5,14 +5,14 @@ import { createClient } from "@/lib/supabase/server";
 import AdminTabs from "@/components/admin/AdminTabs";
 import type { AdminSectionKey } from "@/components/admin/AdminTabs";
 import Link from "next/link";
-import WorkspaceGreeting from "@/components/WorkspaceGreeting";
+import { ADMIN_HOME } from "@/components/admin/admin-sections";
 
 type StaffPortalProps = {
   title: string;
   accessLabel: "Admin" | "Teacher";
   displayName: string;
-  schoolEmail: string;
   userId: string;
+  hasOfficerAccess?: boolean;
   section?: AdminSectionKey;
   workspace?: "administration" | "officers";
   children?: ReactNode;
@@ -22,32 +22,34 @@ export default async function StaffPortal({
   title,
   accessLabel,
   displayName,
-  schoolEmail,
   userId,
+  hasOfficerAccess,
   section = "dashboard",
   workspace = "administration",
   children,
 }: StaffPortalProps) {
-  const membership = await accountMemberships(await createClient(), userId);
+  const isOfficer = hasOfficerAccess ?? (await accountMemberships(await createClient(), userId)).isOfficer;
   return (
     <div className={styles.workspace}>
       <header className={styles.header}>
         <div>
-          <WorkspaceGreeting name={displayName} />
-          <p className={styles.identity}>{workspace === "officers" ? "Officer workspace" : "Academy administration"} · {accessLabel}</p>
+          <p className={styles.title}>{workspace === "officers" ? "Officer workspace" : title}</p>
+          <p className={styles.identity}>{displayName} · {accessLabel === "Admin" ? "Administrator" : "Teacher"}</p>
         </div>
         <div className={styles.utilities}>
-          <nav aria-label="Workspace areas" className={styles.areas}>
-            <Link href="/admin-portal-x7k9" aria-current={workspace === "administration" ? "page" : undefined}>Academy admin</Link>
-            {membership.isOfficer && <Link href="/admin-portal-x7k9/officers" aria-current={workspace === "officers" ? "page" : undefined}>Officers</Link>}
-          </nav>
+          {isOfficer && (
+            <nav aria-label="Workspace areas" className={styles.areas}>
+              <Link href={ADMIN_HOME} prefetch={false} aria-current={workspace === "administration" ? "page" : undefined}>Academy administration</Link>
+              <Link href={`${ADMIN_HOME}/officers`} prefetch={false} aria-current={workspace === "officers" ? "page" : undefined}>Officer workspace</Link>
+            </nav>
+          )}
           <div className={styles.links}>
-            <Link href="/account" aria-label="GEA One home">Home</Link>
+            <Link href="/account" prefetch={false}>GEA One home</Link>
           </div>
         </div>
       </header>
       <section className={styles.content} aria-label={workspace === "officers" ? "Officer workspace" : "Academy administration"}>
-        {children ?? <AdminTabs section={section} />}
+        {children ?? <AdminTabs section={section} canUseBuilders={accessLabel === "Admin"} />}
       </section>
     </div>
   );

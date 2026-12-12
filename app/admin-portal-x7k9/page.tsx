@@ -47,10 +47,10 @@ export default async function AdminPortalPage() {
       .maybeSingle(),
     supabase
       .from("teacher_profiles")
-      .select("full_name, school_email")
+      .select("full_name")
       .eq("auth_user_id", user.id)
       .maybeSingle(),
-    supabase.from("officer_profiles").select("id").eq("id", user.id).maybeSingle(),
+    supabase.from("officer_profiles").select("id, access_enabled").eq("id", user.id).maybeSingle(),
     supabase.from("super_admins").select("auth_user_id").eq("auth_user_id", user.id).maybeSingle(),
   ]);
 
@@ -71,10 +71,10 @@ export default async function AdminPortalPage() {
 
   return (
     <StaffPortal
-      title="Admin Portal"
+      title="Academy administration"
       accessLabel={accessLabel}
-      displayName={displayName.split(" ")[0]}
-      schoolEmail={teacherRow?.school_email ?? user.email ?? ""}
+      displayName={displayName}
+      hasOfficerAccess={Boolean(officerRow && officerRow.access_enabled !== false)}
       userId={user.id}
       section="dashboard"
     />
