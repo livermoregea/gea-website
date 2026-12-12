@@ -6,24 +6,21 @@ const ts = require("typescript");
 const { createElement } = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
 
-test("both public Q&A admissions sections link to the current application page", async () => {
+test("public Q&A links to the current application page and expands answers without signing in", async () => {
   const exports = {};
   const { outputText } = ts.transpileModule(readFileSync("app/qa/page.tsx", "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX },
   });
   const dependencies = {
     "next/link": { default: ({ prefetch, ...props }) => createElement("a", props) },
-    "next/headers": {},
-    "next/navigation": {},
-    "@/lib/supabase/server": {},
-    "@/lib/supabase/config": { hasSupabaseConfig: () => false },
-    "@/lib/supabase/session-cookie": {},
+    "next/image": { default: ({ fill, priority, ...props }) => createElement("img", props) },
   };
 
   vm.runInNewContext(outputText, { exports, require: name => dependencies[name] ?? require(name) });
   const html = renderToStaticMarkup(await exports.default());
-  assert.equal([...html.matchAll(/href="\/apply"[^>]*>Go to the Apply page<\/a>/g)].length, 2);
-  assert.match(html, /Interested in GEA\?/);
-  assert.match(html, /Questions about joining GEA\?/);
-  assert.doesNotMatch(html, /applications open in late November/i);
+  assert.match(html, /href="\/apply"[^>]*>How to apply<\/a>/);
+  assert.match(html, /href="\/contact"[^>]*>Contact GEA<\/a>/);
+  assert.match(html, /<details\b/);
+  assert.match(html, /Frequently asked questions/);
+  assert.doesNotMatch(html, /dashboard|community forum|applications open in late November/i);
 });
