@@ -6,6 +6,7 @@ import "./globals.css";
 import { ChristmasEffects } from "@/components/SeasonalAppearance";
 import { HolidayThemeProvider } from "@/components/HolidayThemePreference";
 import Nav from "@/components/Nav";
+import DonationSiteChrome from "@/components/DonationSiteChrome";
 import AcceptanceSiteChrome from "@/components/AcceptanceSiteChrome";
 import { WorkspaceActivityProvider } from "@/components/WorkspaceActivityProvider";
 import Footer from "@/components/Footer";
@@ -76,17 +77,18 @@ export default async function RootLayout({
         </a>
         <WorkspaceActivityProvider>
           <HolidayThemeProvider>
-            <Nav />
-            <AcceptanceSiteChrome>
-              <SiteAnnouncements initialAnnouncements={initialAnnouncements} />
-              <ChristmasEffects />
-            </AcceptanceSiteChrome>
-            <main id="content" tabIndex={-1} className="min-w-0 flex-1">
+            <DonationSiteChrome
+              header={<>
+                <Nav />
+                <AcceptanceSiteChrome>
+                  <SiteAnnouncements initialAnnouncements={initialAnnouncements} />
+                  <ChristmasEffects />
+                </AcceptanceSiteChrome>
+              </>}
+              footer={<AcceptanceSiteChrome><RouteFooter><Footer /></RouteFooter></AcceptanceSiteChrome>}
+            >
               {children}
-            </main>
-            <AcceptanceSiteChrome>
-              <RouteFooter><Footer /></RouteFooter>
-            </AcceptanceSiteChrome>
+            </DonationSiteChrome>
           </HolidayThemeProvider>
         </WorkspaceActivityProvider>
         <Analytics />
